@@ -1,0 +1,947 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إيجيبت سيرفس (Egypt Service) | دليل الصيانة، الماركات، موسوعة الأعطال ومناطق الخدمة</title>
+    <meta name="description" content="المنصة الإرشادية لمركز إيجيبت سيرفس لصيانة الأجهزة المنزلية في مصر. 13 خدمة، 74 ماركة، موسوعة أعطال شاملة، 29 منطقة خدمة، مواعيد 9 ص - 11 م، الكشف 250 جنيهاً تُخصم عند الإصلاح، ضمان مكتوب 6 أشهر.">
+    <meta name="keywords" content="إيجيبت سيرفس, Egypt Service, صيانة أجهزة منزلية, دليل الماركات, موسوعة الأعطال, مناطق الخدمة, صيانة ثلاجات, صيانة غسالات">
+
+    <!-- Google Fonts: Cairo -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { cairo: ['Cairo', 'sans-serif'] },
+                    colors: {
+                        brand: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                            800: '#1e40af',
+                            900: '#0f172a',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #f8fafc;
+            color: #0f172a;
+        }
+        .hero-bg {
+            background:
+                radial-gradient(at 10% 10%, rgba(59, 130, 246, 0.45) 0px, transparent 50%),
+                radial-gradient(at 90% 90%, rgba(14, 165, 233, 0.25) 0px, transparent 50%),
+                linear-gradient(135deg, #1d4ed8 0%, #1e40af 55%, #0f172a 100%);
+        }
+        .card-lift {
+            transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+        }
+        .card-lift:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 24px -10px rgba(30, 64, 175, 0.22);
+            border-color: #93c5fd;
+        }
+        .tab-active {
+            background-color: #1d4ed8 !important;
+            color: #ffffff !important;
+            box-shadow: 0 4px 12px -2px rgba(29, 78, 216, 0.35);
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-blue-600 selection:text-white">
+
+    <!-- ================= الشريط العلوي (Top Bar) ================= -->
+    <div class="bg-blue-800 text-white text-xs sm:text-sm py-2 px-4">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2 font-semibold">
+                <span class="w-2 h-2 rounded-full bg-yellow-400"></span>
+                <span>إيجيبت سيرفس — مركز صيانة مستقل • 9 ص – 11 م • الشكاوى 1 م – 5 م</span>
+            </div>
+            <div class="flex items-center gap-2">
+                <a href="tel:01016019116" class="inline-flex items-center gap-1.5 bg-yellow-400 hover:bg-yellow-300 text-blue-950 font-black px-3 py-1 rounded-full transition">
+                    <span>اتصل:</span>
+                    <span dir="ltr">01016019116</span>
+                </a>
+                <a href="https://wa.me/201016019116" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 bg-emerald-500 hover:bg-emerald-400 text-white font-bold px-3 py-1 rounded-full transition">
+                    واتساب
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= الهيدر الثابت (Sticky Header) ================= -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 md:h-20 flex items-center justify-between gap-3">
+            <!-- شعار SVG احترافي -->
+            <button type="button" onclick="switchTab('home')" class="flex items-center gap-3 text-right group focus:outline-none">
+                <svg class="w-11 h-11 shrink-0 rounded-xl shadow-md group-hover:scale-105 transition" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="شعار إيجيبت سيرفس">
+                    <rect width="64" height="64" rx="14" fill="#1D4ED8"/>
+                    <path d="M14 33L32 16L50 33" stroke="#FACC15" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M20 30V48H44V30" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                    <circle cx="32" cy="39" r="5" fill="#38BDF8"/>
+                </svg>
+                <div class="leading-tight">
+                    <span class="block text-lg md:text-xl font-black text-blue-950">إيجيبت سيرفس</span>
+                    <span class="block text-[11px] text-slate-500 font-semibold">Egypt Service • egyptsrvice.com</span>
+                </div>
+            </button>
+
+            <!-- قائمة التنقل التفاعلية (Desktop) -->
+            <nav class="hidden xl:flex items-center gap-1" aria-label="القائمة الرئيسية">
+                <button type="button" data-tab="home" onclick="switchTab('home')" class="nav-tab tab-active px-3.5 py-2 rounded-xl text-sm font-bold text-slate-700 hover:bg-blue-50 transition">الرئيسية</button>
+                <button type="button" data-tab="services" onclick="switchTab('services')" class="nav-tab px-3.5 py-2 rounded-xl text-sm font-bold text-slate-700 hover:bg-blue-50 transition">خدماتنا</button>
+                <button type="button" data-tab="brands" onclick="switchTab('brands')" class="nav-tab px-3.5 py-2 rounded-xl text-sm font-bold text-slate-700 hover:bg-blue-50 transition">دليل الماركات <span class="text-xs bg-blue-100 text-blue-800 px-1.5 py-0.5 rounded-md mr-1">74</span></button>
+                <button type="button" data-tab="faults" onclick="switchTab('faults')" class="nav-tab px-3.5 py-2 rounded-xl text-sm font-bold text-slate-700 hover:bg-blue-50 transition">موسوعة الأعطال</button>
+                <button type="button" data-tab="regions" onclick="switchTab('regions')" class="nav-tab px-3.5 py-2 rounded-xl text-sm font-bold text-slate-700 hover:bg-blue-50 transition">مناطق الخدمة <span class="text-xs bg-blue-100 text-blue-800 px-1.5 py-0.5 rounded-md mr-1">29</span></button>
+                <button type="button" data-tab="articles" onclick="switchTab('articles')" class="nav-tab px-3.5 py-2 rounded-xl text-sm font-bold text-slate-700 hover:bg-blue-50 transition">مقالات العناية</button>
+            </nav>
+
+            <!-- زر طلب الصيانة الثابت -->
+            <div class="flex items-center gap-2">
+                <button type="button" onclick="openRequestModal()" class="inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-extrabold px-4 py-2.5 rounded-xl shadow transition">
+                    <span>طلب الصيانة</span>
+                </button>
+                <button type="button" id="mobileMenuBtn" aria-label="القائمة" class="xl:hidden p-2 rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-50">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- قائمة الموبايل -->
+        <div id="mobileMenu" class="hidden xl:hidden bg-white border-t border-slate-200 px-4 py-3 grid grid-cols-2 sm:grid-cols-3 gap-2">
+            <button type="button" data-tab="home" onclick="switchTab('home'); closeMobileMenu();" class="nav-tab tab-active px-3 py-2.5 rounded-xl text-sm font-bold text-center">الرئيسية</button>
+            <button type="button" data-tab="services" onclick="switchTab('services'); closeMobileMenu();" class="nav-tab px-3 py-2.5 rounded-xl text-sm font-bold text-slate-700 bg-slate-50 text-center">خدماتنا</button>
+            <button type="button" data-tab="brands" onclick="switchTab('brands'); closeMobileMenu();" class="nav-tab px-3 py-2.5 rounded-xl text-sm font-bold text-slate-700 bg-slate-50 text-center">دليل الماركات (74)</button>
+            <button type="button" data-tab="faults" onclick="switchTab('faults'); closeMobileMenu();" class="nav-tab px-3 py-2.5 rounded-xl text-sm font-bold text-slate-700 bg-slate-50 text-center">موسوعة الأعطال</button>
+            <button type="button" data-tab="regions" onclick="switchTab('regions'); closeMobileMenu();" class="nav-tab px-3 py-2.5 rounded-xl text-sm font-bold text-slate-700 bg-slate-50 text-center">مناطق الخدمة (29)</button>
+            <button type="button" data-tab="articles" onclick="switchTab('articles'); closeMobileMenu();" class="nav-tab px-3 py-2.5 rounded-xl text-sm font-bold text-slate-700 bg-slate-50 text-center">مقالات العناية</button>
+        </div>
+    </header>
+
+    <!-- ================= قسم الهيرو (Hero Section) ================= -->
+    <section class="hero-bg text-white py-14 sm:py-20 px-4 relative overflow-hidden">
+        <div class="max-w-6xl mx-auto text-center relative z-10">
+            <div class="inline-flex flex-wrap items-center justify-center gap-2 bg-white/15 border border-white/25 backdrop-blur-sm px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold mb-5">
+                <span>مركز صيانة مستقل</span>
+                <span>•</span>
+                <span>مواعيد العمل 09:00 – 23:00</span>
+                <span>•</span>
+                <span>الشكاوى 13:00 – 17:00</span>
+            </div>
+
+            <h1 class="text-3xl sm:text-5xl lg:text-6xl font-black leading-tight mb-4">
+                إيجيبت سيرفس لصيانة <span class="text-yellow-300">الأجهزة المنزلية</span>
+            </h1>
+
+            <p class="max-w-3xl mx-auto text-blue-100 text-base sm:text-lg leading-relaxed mb-7">
+                دليل إرشادي ومقالات للعناية بأجهزتك المنزلية — رسوم الكشف والفحص المنزلي <strong>250 جنيهاً تُخصم عند الإصلاح</strong> مع <strong>ضمان مكتوب 6 أشهر</strong> وقطع غيار أصلية.
+            </p>
+
+            <div class="flex flex-wrap items-center justify-center gap-3 sm:gap-4 mb-8">
+                <a href="tel:01016019116" class="inline-flex items-center gap-2 bg-yellow-400 hover:bg-yellow-300 text-blue-950 font-black text-xl sm:text-2xl px-7 py-3.5 rounded-2xl shadow-xl transition transform hover:scale-105">
+                    <span dir="ltr">01016019116</span>
+                </a>
+                <a href="https://wa.me/201016019116" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-emerald-500 hover:bg-emerald-400 text-white font-extrabold text-base sm:text-lg px-6 py-3.5 rounded-2xl shadow-lg transition">
+                    تواصل عبر واتساب
+                </a>
+                <a href="https://egyptsrvice.com/%d8%ae%d8%af%d9%85%d8%a7%d8%aa%d9%86%d8%a7/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-white/15 hover:bg-white/25 border border-white/30 text-white font-bold text-sm sm:text-base px-5 py-3.5 rounded-2xl transition">
+                    خدماتنا الرسمية
+                </a>
+            </div>
+
+            <!-- شريط الوصول السريع للأقسام -->
+            <div class="flex flex-wrap items-center justify-center gap-2 text-xs sm:text-sm">
+                <button type="button" onclick="switchTab('brands')" class="bg-white text-blue-900 hover:bg-blue-50 font-extrabold px-4 py-2 rounded-xl shadow transition">
+                    دليل الماركات (74 ماركة)
+                </button>
+                <button type="button" onclick="switchTab('faults')" class="bg-blue-950/60 hover:bg-blue-950/80 border border-white/20 text-white font-bold px-4 py-2 rounded-xl transition">
+                    موسوعة الأعطال
+                </button>
+                <button type="button" onclick="switchTab('regions')" class="bg-blue-950/60 hover:bg-blue-950/80 border border-white/20 text-white font-bold px-4 py-2 rounded-xl transition">
+                    مناطق الخدمة (29 منطقة)
+                </button>
+                <button type="button" onclick="switchTab('articles')" class="bg-blue-950/60 hover:bg-blue-950/80 border border-white/20 text-white font-bold px-4 py-2 rounded-xl transition">
+                    مقالات العناية
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= المحتوى التفاعلي (Tabs / Views) ================= -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-14">
+
+        <!-- شريط تبويبات سريع داخل الصفحة -->
+        <div class="bg-white border border-slate-200 rounded-2xl p-2 flex flex-wrap items-center justify-center gap-2 shadow-sm">
+            <button type="button" data-tab="home" onclick="switchTab('home')" class="nav-tab tab-active px-4 py-2 rounded-xl text-sm font-bold">1. الرئيسية</button>
+            <button type="button" data-tab="services" onclick="switchTab('services')" class="nav-tab px-4 py-2 rounded-xl text-sm font-bold text-slate-700 hover:bg-blue-50">2. خدماتنا (13)</button>
+            <button type="button" data-tab="brands" onclick="switchTab('brands')" class="nav-tab px-4 py-2 rounded-xl text-sm font-bold text-slate-700 hover:bg-blue-50">3. دليل الماركات (74)</button>
+            <button type="button" data-tab="faults" onclick="switchTab('faults')" class="nav-tab px-4 py-2 rounded-xl text-sm font-bold text-slate-700 hover:bg-blue-50">4. موسوعة الأعطال</button>
+            <button type="button" data-tab="regions" onclick="switchTab('regions')" class="nav-tab px-4 py-2 rounded-xl text-sm font-bold text-slate-700 hover:bg-blue-50">5. مناطق الخدمة (29)</button>
+            <button type="button" data-tab="articles" onclick="switchTab('articles')" class="nav-tab px-4 py-2 rounded-xl text-sm font-bold text-slate-700 hover:bg-blue-50">6. مقالات العناية</button>
+        </div>
+
+        <!-- ========== 1) الرئيسية ========== -->
+        <section id="view-home" class="tab-view space-y-14">
+            <!-- بلوكات الخدمات السريعة -->
+            <div>
+                <div class="flex flex-wrap items-end justify-between gap-4 mb-6">
+                    <div>
+                        <span class="text-xs font-extrabold text-blue-700 bg-blue-100 px-3 py-1 rounded-full">نظرة عامة</span>
+                        <h2 class="text-2xl sm:text-3xl font-black text-slate-900 mt-2">خدمات الصيانة في إيجيبت سيرفس</h2>
+                    </div>
+                    <button type="button" onclick="switchTab('services')" class="text-sm font-bold text-blue-700 hover:underline">عرض كل الخدمات (13) ←</button>
+                </div>
+                <div id="homeServicesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+            </div>
+
+            <!-- كروت الأعطال والنصائح السفلية -->
+            <div class="bg-blue-50/70 border border-blue-100 rounded-3xl p-6 sm:p-8">
+                <div class="text-center max-w-2xl mx-auto mb-8">
+                    <h2 class="text-2xl sm:text-3xl font-black text-slate-900">أشهر الأعطال والنصائح السريعة</h2>
+                    <p class="text-slate-600 text-sm mt-1">بطاقات إرشادية مع زر اتصال مباشر ورابط صفحة الخدمة في الموقع الرسمي.</p>
+                </div>
+                <div id="homeBottomCards" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+            </div>
+
+            <!-- بلوك التواصل والسوشيال ميديا -->
+            <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-10">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <div class="lg:col-span-7 space-y-4">
+                        <span class="text-xs font-extrabold text-blue-700 bg-blue-100 px-3 py-1 rounded-full">تواصل مع إيجيبت سيرفس</span>
+                        <h2 class="text-2xl sm:text-3xl font-black text-slate-900">أرقام الحجز، الدعم الفني والشكاوى</h2>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+                            <a href="tel:01016019116" class="p-4 rounded-2xl bg-blue-50 border border-blue-200 hover:bg-blue-100 transition">
+                                <span class="block text-xs text-slate-500 font-bold">الرقم الرئيسي للحجز</span>
+                                <span dir="ltr" class="text-lg font-black text-blue-900">01016019116</span>
+                            </a>
+                            <a href="tel:01275514440" class="p-4 rounded-2xl bg-slate-50 border border-slate-200 hover:bg-blue-50 transition">
+                                <span class="block text-xs text-slate-500 font-bold">حجز وصيانة</span>
+                                <span dir="ltr" class="text-lg font-black text-slate-900">01275514440</span>
+                            </a>
+                            <a href="tel:01016020234" class="p-4 rounded-2xl bg-slate-50 border border-slate-200 hover:bg-blue-50 transition">
+                                <span class="block text-xs text-slate-500 font-bold">حجز وصيانة</span>
+                                <span dir="ltr" class="text-lg font-black text-slate-900">01016020234</span>
+                            </a>
+                            <a href="tel:0248282059" class="p-4 rounded-2xl bg-slate-50 border border-slate-200 hover:bg-blue-50 transition">
+                                <span class="block text-xs text-slate-500 font-bold">الدعم / الخط الأرضي</span>
+                                <span dir="ltr" class="text-lg font-black text-slate-900">0248282059</span>
+                            </a>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200 flex flex-wrap items-center justify-between gap-3">
+                            <div>
+                                <p class="text-sm font-black text-amber-950">رقم الشكاوى المخصص (13:00 – 17:00)</p>
+                                <p class="text-xs text-amber-800">للمتابعة والمقترحات اليومية</p>
+                            </div>
+                            <a href="tel:01553523012" dir="ltr" class="bg-amber-400 hover:bg-amber-300 text-amber-950 font-black px-4 py-2 rounded-xl transition">01553523012</a>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-5 bg-gradient-to-br from-blue-700 to-blue-950 text-white rounded-2xl p-6 sm:p-8 space-y-5">
+                        <h3 class="text-xl font-black">منصات التواصل الاجتماعي</h3>
+                        <p class="text-blue-100 text-sm">تابع صفحات إيجيبت سيرفس الرسمية أو ابدأ طلب صيانة مباشر.</p>
+                        <div class="flex flex-wrap gap-2.5">
+                            <a href="https://www.facebook.com/egypt.services.maintenance/" target="_blank" rel="noopener noreferrer" class="bg-white/15 hover:bg-white/25 px-4 py-2.5 rounded-xl text-sm font-bold transition">فيسبوك</a>
+                            <a href="https://x.com/egyptsrvice" target="_blank" rel="noopener noreferrer" class="bg-white/15 hover:bg-white/25 px-4 py-2.5 rounded-xl text-sm font-bold transition">إكس (X)</a>
+                            <a href="https://www.instagram.com/egypt.services.center/" target="_blank" rel="noopener noreferrer" class="bg-white/15 hover:bg-white/25 px-4 py-2.5 rounded-xl text-sm font-bold transition">إنستغرام</a>
+                        </div>
+                        <div class="pt-2 flex flex-col gap-2.5">
+                            <a href="https://wa.me/201016019116" target="_blank" rel="noopener noreferrer" class="w-full text-center bg-emerald-500 hover:bg-emerald-400 text-white font-extrabold py-3 rounded-xl transition">تواصل عبر واتساب</a>
+                            <button type="button" onclick="openRequestModal()" class="w-full text-center bg-yellow-400 hover:bg-yellow-300 text-blue-950 font-black py-3 rounded-xl transition">فتح نموذج طلب الصيانة</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== 2) خدماتنا ========== -->
+        <section id="view-services" class="tab-view hidden space-y-6">
+            <div class="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 flex flex-wrap items-center justify-between gap-4">
+                <div>
+                    <span class="text-xs font-extrabold text-blue-700 bg-blue-100 px-3 py-1 rounded-full">13 قسم خدمة</span>
+                    <h2 class="text-2xl sm:text-3xl font-black text-slate-900 mt-2">خدماتنا — إيجيبت سيرفس</h2>
+                    <p class="text-slate-600 text-sm mt-1">جميع روابط الخدمات مطابقة حرفياً للموقع الرسمي.</p>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                    <a href="https://egyptsrvice.com/%d8%ae%d8%af%d9%85%d8%a7%d8%aa%d9%86%d8%a7/" target="_blank" rel="noopener noreferrer" class="bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm px-4 py-2.5 rounded-xl transition">صفحة خدماتنا الرئيسية</a>
+                    <a href="https://egyptsrvice.com/services/%d9%82%d8%b7%d8%b9-%d8%ba%d9%8a%d8%a7%d8%b1-%d8%a3%d8%b5%d9%84%d9%8a%d8%a9-%d9%84%d9%84%d8%a3%d8%ac%d9%87%d8%b2%d8%a9-%d8%a7%d9%84%d9%85%d9%86%d8%b2%d9%84%d9%8a%d8%a9/" target="_blank" rel="noopener noreferrer" class="bg-amber-400 hover:bg-amber-300 text-blue-950 font-extrabold text-sm px-4 py-2.5 rounded-xl transition">قطع غيار أصلية</a>
+                </div>
+            </div>
+            <div id="allServicesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+        </section>
+
+        <!-- ========== 3) دليل الماركات (74 ماركة) ========== -->
+        <section id="view-brands" class="tab-view hidden space-y-6">
+            <div class="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 space-y-5">
+                <div class="flex flex-wrap items-center justify-between gap-4">
+                    <div>
+                        <span class="text-xs font-extrabold text-blue-700 bg-blue-100 px-3 py-1 rounded-full">74 ماركة عالمية ومحلية</span>
+                        <h2 class="text-2xl sm:text-3xl font-black text-slate-900 mt-2">دليل الماركات — إيجيبت سيرفس</h2>
+                    </div>
+                    <a href="https://egyptsrvice.com/%d8%a7%d9%84%d9%85%d8%a7%d8%b1%d9%83%d8%a7%d8%aa/" target="_blank" rel="noopener noreferrer" class="bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm px-4 py-2.5 rounded-xl transition">صفحة الماركات الرئيسية</a>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-3">
+                    <div class="md:col-span-7">
+                        <input id="brandSearch" type="text" oninput="renderBrands()" placeholder="ابحث عن ماركة (مثال: سامسونج، توشيبا، LG، بوش، كارير، سخانات...)" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-blue-600 focus:ring-2 focus:ring-blue-100 outline-none text-sm">
+                    </div>
+                    <div class="md:col-span-5">
+                        <select id="brandFilter" onchange="renderBrands()" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-blue-600 outline-none text-sm bg-white font-semibold">
+                            <option value="all">كل الماركات (74)</option>
+                            <option value="cooling">ثلاجات وديب فريزر وتكييفات</option>
+                            <option value="laundry">غسالات ومجففات</option>
+                            <option value="heaters">سخانات فورية وغاز</option>
+                            <option value="screens">شاشات وميكروويف وأفران</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            <div id="brandsGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3.5"></div>
+        </section>
+
+        <!-- ========== 4) موسوعة الأعطال ========== -->
+        <section id="view-faults" class="tab-view hidden space-y-6">
+            <div class="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 space-y-5">
+                <div class="flex flex-wrap items-center justify-between gap-4">
+                    <div>
+                        <span class="text-xs font-extrabold text-blue-700 bg-blue-100 px-3 py-1 rounded-full">10 أقسام أعطال</span>
+                        <h2 class="text-2xl sm:text-3xl font-black text-slate-900 mt-2">موسوعة أعطال الأجهزة المنزلية</h2>
+                    </div>
+                    <a href="https://egyptsrvice.com/%d8%a3%d8%b9%d8%b7%d8%a7%d9%84/" target="_blank" rel="noopener noreferrer" class="bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm px-4 py-2.5 rounded-xl transition">موسوعة الأعطال الرئيسية</a>
+                </div>
+
+                <input id="faultSearch" type="text" oninput="renderFaults()" placeholder="ابحث عن عطل محدد (مثال: لا تبرد، تسريب مياه، كود خطأ، شرار، لا يعصر...)" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-blue-600 focus:ring-2 focus:ring-blue-100 outline-none text-sm">
+
+                <div id="faultCategoryTabs" class="flex flex-wrap gap-2"></div>
+            </div>
+            <div id="faultsContainer" class="space-y-6"></div>
+        </section>
+
+        <!-- ========== 5) مناطق الخدمة (29 منطقة) ========== -->
+        <section id="view-regions" class="tab-view hidden space-y-6">
+            <div class="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-4">
+                    <div>
+                        <span class="text-xs font-extrabold text-blue-700 bg-blue-100 px-3 py-1 rounded-full">29 منطقة ومحافظة</span>
+                        <h2 class="text-2xl sm:text-3xl font-black text-slate-900 mt-2">مناطق الخدمة — إيجيبت سيرفس</h2>
+                    </div>
+                    <a href="https://egyptsrvice.com/%D9%85%D9%86%D8%A7%D8%B7%D9%82-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/" target="_blank" rel="noopener noreferrer" class="bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm px-4 py-2.5 rounded-xl transition">صفحة مناطق الخدمة الرئيسية</a>
+                </div>
+                <input id="regionSearch" type="text" oninput="renderRegions()" placeholder="ابحث عن محافظة أو منطقة (القاهرة، الجيزة، الإسكندرية، الدقهلية، الساحل الشمالي...)" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-blue-600 focus:ring-2 focus:ring-blue-100 outline-none text-sm">
+            </div>
+            <div id="regionsGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3.5"></div>
+        </section>
+
+        <!-- ========== 6) مقالات العناية ========== -->
+        <section id="view-articles" class="tab-view hidden space-y-6">
+            <div class="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8">
+                <span class="text-xs font-extrabold text-blue-700 bg-blue-100 px-3 py-1 rounded-full">أدلة داخلية</span>
+                <h2 class="text-2xl sm:text-3xl font-black text-slate-900 mt-2">مقالات العناية بالأجهزة المنزلية</h2>
+                <p class="text-slate-600 text-sm mt-1">اقرأ نصائح الصيانة الوقائية لكل جهاز مع روابط مباشرة لطلب الصيانة والصفحة الرسمية.</p>
+            </div>
+            <div id="articlesGrid" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+        </section>
+
+    </main>
+
+    <!-- ================= الفوتر الكامل (Footer) ================= -->
+    <footer class="bg-slate-950 text-slate-300 pt-14 pb-8 px-4 border-t-4 border-blue-600">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 pb-10 border-b border-slate-800 text-sm">
+            <div class="lg:col-span-4 space-y-3">
+                <h3 class="text-white text-xl font-black">إيجيبت سيرفس (Egypt Service)</h3>
+                <p class="text-slate-400 leading-relaxed">
+                    مركز صيانة مستقل للأجهزة المنزلية في مصر. مواعيد العمل 09:00 – 23:00، رسوم الكشف 250 جنيهاً تُخصم عند الإصلاح، ضمان مكتوب 6 أشهر.
+                </p>
+                <div class="flex flex-wrap gap-2 pt-1">
+                    <a href="https://www.facebook.com/egypt.services.maintenance/" target="_blank" rel="noopener noreferrer" class="bg-slate-800 hover:bg-blue-600 text-white px-3.5 py-2 rounded-xl font-bold transition">فيسبوك</a>
+                    <a href="https://x.com/egyptsrvice" target="_blank" rel="noopener noreferrer" class="bg-slate-800 hover:bg-slate-700 text-white px-3.5 py-2 rounded-xl font-bold transition">إكس</a>
+                    <a href="https://www.instagram.com/egypt.services.center/" target="_blank" rel="noopener noreferrer" class="bg-slate-800 hover:bg-pink-600 text-white px-3.5 py-2 rounded-xl font-bold transition">إنستغرام</a>
+                </div>
+            </div>
+
+            <div class="lg:col-span-4 space-y-2">
+                <h4 class="text-white font-extrabold mb-2">أقسام المنصة والخدمات</h4>
+                <ul class="grid grid-cols-2 gap-2">
+                    <li><button type="button" onclick="switchTab('home')" class="hover:text-blue-400">الرئيسية</button></li>
+                    <li><a href="https://egyptsrvice.com/%d8%ae%d8%af%d9%85%d8%a7%d8%aa%d9%86%d8%a7/" target="_blank" rel="noopener noreferrer" class="hover:text-blue-400">خدماتنا</a></li>
+                    <li><a href="https://egyptsrvice.com/%d8%a7%d9%84%d9%85%d8%a7%d8%b1%d9%83%d8%a7%d8%aa/" target="_blank" rel="noopener noreferrer" class="hover:text-blue-400">الماركات</a></li>
+                    <li><a href="https://egyptsrvice.com/%d8%a3%d8%b9%d8%b7%d8%a7%d9%84/" target="_blank" rel="noopener noreferrer" class="hover:text-blue-400">موسوعة الأعطال</a></li>
+                    <li><a href="https://egyptsrvice.com/%D9%85%D9%86%D8%A7%D8%B7%D9%82-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/" target="_blank" rel="noopener noreferrer" class="hover:text-blue-400">مناطق الخدمة</a></li>
+                    <li><a href="https://egyptsrvice.com/services/%d9%82%d8%b7%d8%b9-%d8%ba%d9%8a%d8%a7%d8%b1-%d8%a3%d8%b5%d9%84%d9%8a%d8%a9-%d9%84%d9%84%d8%a3%d8%ac%d9%87%d8%b2%d8%a9-%d8%a7%d9%84%d9%85%d9%86%d8%b2%d9%84%d9%8a%d8%a9/" target="_blank" rel="noopener noreferrer" class="hover:text-blue-400">قطع غيار أصلية</a></li>
+                </ul>
+            </div>
+
+            <div class="lg:col-span-4 space-y-2">
+                <h4 class="text-white font-extrabold mb-2">الدعم والسياسات</h4>
+                <ul class="grid grid-cols-2 gap-2">
+                    <li><a href="https://egyptsrvice.com/%d8%a5%d8%aa%d8%b5%d9%84-%d8%a8%d9%86%d8%a7/" target="_blank" rel="noopener noreferrer" class="hover:text-blue-400">اتصل بنا</a></li>
+                    <li><a href="https://egyptsrvice.com/%d8%a5%d8%ae%d9%84%d8%a7%d8%a1-%d8%a7%d9%84%d9%85%d8%b3%d8%a4%d9%88%d9%84%d9%8a%d8%a9/" target="_blank" rel="noopener noreferrer" class="hover:text-blue-400">إخلاء المسؤولية</a></li>
+                    <li><a href="https://egyptsrvice.com/%d8%b3%d9%8a%d8%a7%d8%b3%d8%a9-%d8%a7%d9%84%d8%ae%d8%b5%d9%88%d8%b5%d9%8a%d8%a9/" target="_blank" rel="noopener noreferrer" class="hover:text-blue-400">سياسة الخصوصية</a></li>
+                    <li><a href="https://egyptsrvice.com/%d8%b5%d9%8a%d8%a7%d9%86%d8%a9-%d9%81%d9%8a-%d8%a7%d9%84%d8%a8%d9%8a%d8%aa/" target="_blank" rel="noopener noreferrer" class="hover:text-blue-400">صيانة في البيت</a></li>
+                    <li><a href="https://egyptsrvice.com/%d8%b7%d9%84%d8%a8-%d8%b5%d9%8a%d8%a7%d9%86%d8%a9-%d8%a3%d8%ac%d9%87%d8%b2%d8%a9-%d9%85%d9%86%d8%b2%d9%84%d9%8a%d8%a9/" target="_blank" rel="noopener noreferrer" class="hover:text-blue-400">طلب صيانة أجهزة منزلية</a></li>
+                    <li><a href="https://egyptsrvice.com/%d9%81%d9%86%d9%8a-%d9%85%d8%aa%d8%ae%d8%b5%d8%b5/" target="_blank" rel="noopener noreferrer" class="hover:text-blue-400">فني متخصص</a></li>
+                    <li><a href="https://egyptsrvice.com/%d9%85%d9%86-%d9%86%d8%ad%d9%86/" target="_blank" rel="noopener noreferrer" class="hover:text-blue-400">من نحن</a></li>
+                    <li><a href="https://egyptsrvice.com/%d8%a3%d8%b5%d9%84%d8%ad-%d8%ac%d9%87%d8%a7%d8%b2%d9%8a-%d8%a7%d9%84%d9%82%d8%af%d9%8a%d9%85-%d9%88%d9%84%d8%a7-%d8%a3%d8%b4%d8%aa%d8%b1%d9%8a-%d8%ac%d8%af%d9%8a%d8%af%d8%9f-%d9%82%d8%a7%d8%b9%d8%af/" target="_blank" rel="noopener noreferrer" class="hover:text-blue-400">قاعدة ال 50%</a></li>
+                    <li><a href="https://egyptsrvice.com/%d8%b1%d8%b3%d9%88%d9%85-%d8%a7%d9%84%d9%83%d8%b4%d9%81-%d9%88%d8%a7%d9%84%d9%81%d8%ad%d8%b5-%d8%a7%d9%84%d9%85%d9%86%d8%b2%d9%84%d9%8a/" target="_blank" rel="noopener noreferrer" class="hover:text-blue-400">رسوم الكشف والفحص المنزلي</a></li>
+                    <li><a href="https://egyptsrvice.com/%d8%b4%d8%b1%d9%88%d8%b7-%d8%a7%d9%84%d8%b6%d9%85%d8%a7%d9%86-%d8%a7%d9%84%d9%85%d9%83%d8%aa%d9%88%d8%a8-6-%d8%a3%d8%b4%d9%87%d8%b1/" target="_blank" rel="noopener noreferrer" class="hover:text-blue-400">شروط الضمان المكتوب 6 أشهر</a></li>
+                    <li><a href="https://egyptsrvice.com/%d9%85%d9%88%d8%a7%d8%b9%d9%8a%d8%af-%d8%a7%d9%84%d8%b9%d9%85%d9%84/" target="_blank" rel="noopener noreferrer" class="hover:text-blue-400">مواعيد العمل والتغطية الجغرافية</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto pt-6 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400">
+            <span>© 2027 إيجيبت سيرفس (Egypt Service) — جميع الحقوق محفوظة.</span>
+            <a href="https://egyptsrvice.com/" target="_blank" rel="noopener noreferrer" class="text-blue-400 hover:underline">https://egyptsrvice.com/</a>
+        </div>
+    </footer>
+
+    <!-- ================= نافذة طلب الصيانة الداخلية (Modal) ================= -->
+    <div id="requestModal" class="fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-sm items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="requestModalTitle">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-slate-200 space-y-4">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                <h3 id="requestModalTitle" class="text-xl font-black text-blue-950">طلب صيانة — إيجيبت سيرفس</h3>
+                <button type="button" onclick="closeRequestModal()" class="text-slate-400 hover:text-slate-700 font-black text-xl px-2">✕</button>
+            </div>
+
+            <form id="serviceRequestForm" onsubmit="submitRequestForm(event)" class="space-y-3 text-sm">
+                <div>
+                    <label class="block font-bold text-slate-700 mb-1">الاسم</label>
+                    <input type="text" required placeholder="اكتب اسمك" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-blue-600 outline-none">
+                </div>
+                <div>
+                    <label class="block font-bold text-slate-700 mb-1">رقم الهاتف</label>
+                    <input type="tel" required placeholder="01xxxxxxxxx" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-blue-600 outline-none">
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block font-bold text-slate-700 mb-1">نوع الجهاز</label>
+                        <select class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white outline-none">
+                            <option>ثلاجة</option>
+                            <option>غسالة</option>
+                            <option>ديب فريزر</option>
+                            <option>غسالة أطباق</option>
+                            <option>شاشة</option>
+                            <option>سخان / سخان فوري</option>
+                            <option>مجفف ملابس</option>
+                            <option>تكييف</option>
+                            <option>بوتاجاز</option>
+                            <option>ميكروويف</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block font-bold text-slate-700 mb-1">المنطقة</label>
+                        <input type="text" placeholder="القاهرة / الجيزة / الإسكندرية..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 outline-none">
+                    </div>
+                </div>
+                <div>
+                    <label class="block font-bold text-slate-700 mb-1">وصف العطل</label>
+                    <textarea rows="2" placeholder="اكتب وصفاً مختصراً للعطل" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 outline-none"></textarea>
+                </div>
+                <div id="requestFeedback" class="hidden p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 font-bold text-xs"></div>
+                <div class="flex flex-col sm:flex-row gap-2.5 pt-2">
+                    <button type="submit" class="flex-1 bg-blue-600 hover:bg-blue-700 text-white font-extrabold py-3 rounded-xl transition">تأكيد الطلب هنا</button>
+                    <a href="https://egyptsrvice.com/%d8%b7%d9%84%d8%a8-%d8%b5%d9%8a%d8%a7%d9%86%d8%a9-%d8%a3%d8%ac%d9%87%d8%b2%d8%a9-%d9%85%d9%86%d8%b2%d9%84%d9%8a%d8%a9/" target="_blank" rel="noopener noreferrer" class="flex-1 text-center bg-yellow-400 hover:bg-yellow-300 text-blue-950 font-black py-3 rounded-xl transition">نموذج إيجيبت سيرفس الرسمي</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ================= البيانات والمنطق التفاعلي (JavaScript) ================= -->
+    <script>
+        const PRIMARY_PHONE = '01016019116';
+
+        // 1) الخدمات الـ 13 (روابط حرفية)
+        const SERVICES = [
+            { name: 'صيانة الثلاجات', icon: '🧊', url: 'https://egyptsrvice.com/services/%d8%b5%d9%8a%d8%a7%d9%86%d8%a9-%d8%a7%d9%84%d8%ab%d9%84%d8%a7%d8%ac%d8%a7%d8%aa/' },
+            { name: 'صيانة الغسالات', icon: '🧺', url: 'https://egyptsrvice.com/services/%d8%b5%d9%8a%d8%a7%d9%86%d8%a9-%d8%a7%d9%84%d8%ba%d8%b3%d8%a7%d9%84%d8%a7%d8%aa/' },
+            { name: 'صيانة الديب فريزر', icon: '❄️', url: 'https://egyptsrvice.com/services/%d8%b5%d9%8a%d8%a7%d9%86%d8%a9-%d8%a7%d9%84%d8%af%d9%8a%d8%a8-%d9%81%d8%b1%d9%8a%d8%b2%d8%b1/' },
+            { name: 'صيانة غسالات الأطباق', icon: '🍽️', url: 'https://egyptsrvice.com/services/%d8%b5%d9%8a%d8%a7%d9%86%d8%a9-%d8%ba%d8%b3%d8%a7%d9%84%d8%a7%d8%aa-%d8%a7%d9%84%d8%a7%d8%b7%d8%a8%d8%a7%d9%82/' },
+            { name: 'صيانة الشاشات', icon: '📺', url: 'https://egyptsrvice.com/services/%d8%b5%d9%8a%d8%a7%d9%86%d8%a9-%d8%a7%d9%84%d8%b4%d8%a7%d8%b4%d8%a7%d8%aa/' },
+            { name: 'صيانة السخانات', icon: '🚿', url: 'https://egyptsrvice.com/services/%d8%b5%d9%8a%d8%a7%d9%86%d8%a9-%d8%b3%d8%ae%d8%a7%d9%86%d8%a7%d8%aa/' },
+            { name: 'صيانة مجفف الملابس', icon: '👕', url: 'https://egyptsrvice.com/services/%d8%b5%d9%8a%d8%a7%d9%86%d8%a9-%d9%85%d8%ac%d9%81%d9%81-%d9%85%d9%84%d8%a7%d8%a8%d8%b3/' },
+            { name: 'صيانة التكييفات', icon: '💨', url: 'https://egyptsrvice.com/services/%d8%b5%d9%8a%d8%a7%d9%86%d8%a9-%d8%a7%d9%84%d8%aa%d9%83%d9%8a%d9%8a%d9%81%d8%a7%d8%aa/' },
+            { name: 'صيانة البوتاجازات', icon: '🔥', url: 'https://egyptsrvice.com/services/%d8%b5%d9%8a%d8%a7%d9%86%d8%a9-%d8%a8%d9%88%d8%aa%d8%a7%d8%ac%d8%a7%d8%b2%d8%a7%d8%aa/' },
+            { name: 'صيانة السخانات الفورية', icon: '⚡', url: 'https://egyptsrvice.com/services/%d8%b5%d9%8a%d8%a7%d9%86%d8%a9-%d8%b3%d8%ae%d8%a7%d9%86%d8%a7%d8%aa-%d9%81%d9%88%d8%b1%d9%8a%d8%a9/' },
+            { name: 'صيانة الميكروويف', icon: '🍲', url: 'https://egyptsrvice.com/services/%d8%b1%d9%82%d9%85-%d8%b5%d9%8a%d8%a7%d9%86%d8%a9-%d8%a7%d9%84%d9%85%d9%8a%d9%83%d8%b1%d9%88%d9%88%d9%8a%d9%81/' },
+            { name: 'صيانة الغسالات الفوق أتوماتيك', icon: '🌀', url: 'https://egyptsrvice.com/services/%d8%b5%d9%8a%d8%a7%d9%86%d8%a9-%d8%ba%d8%b3%d8%a7%d9%84%d8%a7%d8%aa-%d9%81%d9%88%d9%82-%d8%a3%d9%88%d8%aa%d9%88%d9%85%d8%a7%d8%aa%d9%8a%d9%83/' },
+            { name: 'صيانة غسالات هاف أوتوماتيك', icon: '🔄', url: 'https://egyptsrvice.com/services/%d8%b5%d9%8a%d8%a7%d9%86%d8%a9-%d8%ba%d8%b3%d8%a7%d9%84%d8%a7%d8%aa-%d9%87%d8%a7%d9%81-%d8%a3%d9%88%d8%aa%d9%88%d9%85%d8%a7%d8%aa%d9%8a%d9%83/' }
+        ];
+
+        // 2) الماركات الـ 74 (روابط حرفية)
+        const BRANDS = [
+            { name: 'إلكترولوكس Electrolux', cat: 'laundry', url: 'https://egyptsrvice.com/brands/%d8%aa%d9%88%d9%83%d9%8a%d9%84-%d8%a7%d9%84%d9%83%d8%aa%d8%b1%d9%88%d9%84%d9%88%d9%83%d8%b3/' },
+            { name: 'صيانة سخان ثيرموفلو', cat: 'heaters', url: 'https://egyptsrvice.com/brands/%d8%b5%d9%8a%d8%a7%d9%86%d8%a9-%d8%b3%d8%ae%d8%a7%d9%86-%d8%ab%d9%8a%d8%b1%d9%85%d9%88%d9%81%d9%84%d9%88/' },
+            { name: 'فيستل Vestel', cat: 'cooling', url: 'https://egyptsrvice.com/brands/%d8%b5%d9%8a%d8%a7%d9%86%d8%a9-%d9%81%d9%8a%d8%b3%d8%aa%d9%84/' },
+            { name: 'جورنجي Gorenje', cat: 'laundry', url: 'https://egyptsrvice.com/brands/%d8%b5%d9%8a%d8%a7%d9%86%d8%a9-%d8%ac%d9%88%d8%b1%d9%86%d8%ac%d9%8a/' },
+            { name: 'إتش تي (HT)', cat: 'screens', url: 'https://egyptsrvice.com/brands/%d8%b5%d9%8a%d8%a7%d9%86%d8%a9-%d8%af%d9%8a%d8%a8-%d9%81%d8%b1%d9%8a%d8%b2%d8%b1-ht/' },
+            { name: 'سينكس (Syinix)', cat: 'screens', url: 'https://egyptsrvice.com/brands/%d8%b5%d9%8a%d8%a7%d9%86%d8%a9-%d8%b3%d9%8a%d9%86%d9%83%d8%b3-%d8%a7%d9%84%d9%85%d9%86%d8%b2%d9%84%d9%8a%d8%a9/' },
+            { name: 'بريميوم (Premium)', cat: 'cooling', url: 'https://egyptsrvice.com/brands/%d8%b5%d9%8a%d8%a7%d9%86%d8%a9-%d8%a8%d8%b1%d9%8a%d9%85%d9%8a%d9%88%d9%85-%d8%a7%d9%84%d9%85%d9%86%d8%b2%d9%84%d9%8a%d8%a9/' },
+            { name: 'فالكون (Falcon)', cat: 'screens', url: 'https://egyptsrvice.com/brands/%d8%b5%d9%8a%d8%a7%d9%86%d8%a9-%d9%81%d8%a7%d9%84%d9%83%d9%88%d9%86/' },
+            { name: 'ليبهير (Liebherr)', cat: 'cooling', url: 'https://egyptsrvice.com/brands/%d8%b5%d9%8a%d8%a7%d9%86%d8%a9-%d9%84%d9%8a%d8%a8%d9%87%d9%8a%d8%b1/' },
+            { name: 'سوب زيرو (Sub-Zero)', cat: 'cooling', url: 'https://egyptsrvice.com/brands/%d8%b5%d9%8a%d8%a7%d9%86%d8%a9-%d8%b3%d9%88%d8%a8-%d8%b2%d9%8a%d8%b1%d9%88/' },
+            { name: 'جري (Gree)', cat: 'cooling', url: 'https://egyptsrvice.com/brands/%d8%b5%d9%8a%d8%a7%d9%86%d8%a9-%d8%ac%d8%b1%d9%8a/' },
+            { name: 'سكاي وورث (Skyworth)', cat: 'screens', url: 'https://egyptsrvice.com/brands/%d8%b5%d9%8a%d8%a7%d9%86%d8%a9-%d8%b3%d9%83%d8%a7%d9%8a-%d9%88%d9%88%d8%b1%d8%ab/' },
+            { name: 'تي سي إل (TCL)', cat: 'screens', url: 'https://egyptsrvice.com/brands/%d8%b5%d9%8a%d8%a7%d9%86%d8%a9-tcl/' },
+            { name: 'سميج (Smeg)', cat: 'cooling', url: 'https://egyptsrvice.com/brands/%d8%b5%d9%8a%d8%a7%d9%86%d8%a9-%d8%b3%d9%85%d9%8a%d8%ac/' },
+            { name: 'إينوكس (Enox)', cat: 'heaters', url: 'https://egyptsrvice.com/brands/%d8%b5%d9%8a%d8%a7%d9%86%d8%a9-%d8%a5%d9%8a%d9%86%d9%88%d9%83%d8%b3/' },
+            { name: 'فينوس (Venus)', cat: 'heaters', url: 'https://egyptsrvice.com/brands/%d8%b5%d9%8a%d8%a7%d9%86%d8%a9-%d9%81%d9%8a%d9%86%d9%88%d8%b3/' },
+            { name: 'أت مور (Atmor)', cat: 'heaters', url: 'https://egyptsrvice.com/brands/%d8%b5%d9%8a%d8%a7%d9%86%d8%a9-%d8%b3%d8%ae%d8%a7%d9%86%d8%a7%d8%aa-%d8%a3%d8%aa-%d9%85%d9%88%d8%b1/' },
+            { name: 'كلايج (Clage)', cat: 'heaters', url: 'https://egyptsrvice.com/brands/%d8%b5%d9%8a%d8%a7%d9%86%d8%a9-%d8%b3%d8%ae%d8%a7%d9%86%d8%a7%d8%aa-%d9%83%d9%84%d8%a7%d9%8a%d8%ac/' },
+            { name: 'تورنيدو (Tornado)', cat: 'screens', url: 'https://egyptsrvice.com/brands/%d8%b5%d9%8a%d8%a7%d9%86%d8%a9-%d8%aa%d9%88%d8%b1%d9%86%d9%8a%d8%af%d9%88/' },
+            { name: 'ميديا (Midea)', cat: 'cooling', url: 'https://egyptsrvice.com/brands/%d8%b5%d9%8a%d8%a7%d9%86%d8%a9-%d9%85%d9%8a%d8%af%d9%8a%d8%a7/' },
+            { name: 'باناسونيك (Panasonic)', cat: 'screens', url: 'https://egyptsrvice.com/brands/%d8%b5%d9%8a%d8%a7%d9%86%d8%a9-%d8%a8%d8%a7%d9%86%d8%a7%d8%b3%d9%88%d9%86%d9%8a%d9%83/' },
+            { name: 'سيمنز (Siemens)', cat: 'laundry', url: 'https://egyptsrvice.com/brands/%d8%b5%d9%8a%d8%a7%d9%86%d8%a9-%d8%b3%d9%8a%d9%85%d9%86%d8%b2/' },
+            { name: 'ميلي (Miele)', cat: 'laundry', url: 'https://egyptsrvice.com/brands/%d8%b5%d9%8a%d8%a7%d9%86%d8%a9-%d9%85%d9%8a%d9%84%d9%8a/' },
+            { name: 'بوش (Bosch)', cat: 'laundry', url: 'https://egyptsrvice.com/brands/%d8%b5%d9%8a%d8%a7%d9%86%d8%a9-%d8%a8%d9%88%d8%b4/' },
+            { name: 'إيديال زانوسي (Ideal Zanussi)', cat: 'laundry', url: 'https://egyptsrvice.com/brands/%d8%b5%d9%8a%d8%a7%d9%86%d8%a9-%d8%a5%d9%8a%d8%af%d9%8a%d8%a7%d9%84-%d8%b2%d8%a7%d9%86%d9%88%d8%b3%d9%8a/' },
+            { name: 'إلبا (Elba)', cat: 'screens', url: 'https://egyptsrvice.com/brands/%d8%b5%d9%8a%d8%a7%d9%86%d8%a9-%d8%a5%d9%84%d8%a8%d8%a7/' },
+            { name: 'أمانا (Amana)', cat: 'cooling', url: 'https://egyptsrvice.com/brands/%d8%b5%d9%8a%d8%a7%d9%86%d8%a9-%d8%a3%d9%85%d8%a7%d9%86%d8%a7-%d8%a7%d9%84%d9%85%d8%b9%d8%aa%d9%85%d8%af%d8%a9/' },
+            { name: 'وستنجهاوس (Westinghouse)', cat: 'cooling', url: 'https://egyptsrvice.com/brands/%d8%b5%d9%8a%d8%a7%d9%86%d8%a9-%d9%88%d8%b3%d8%aa%d9%86%d8%ac%d9%87%d8%a7%d9%88%d8%b3/' },
+            { name: 'سبيد هيت (Speed Heat)', cat: 'heaters', url: 'https://egyptsrvice.com/brands/%d8%b5%d9%8a%d8%a7%d9%86%d8%a9-%d8%b3%d8%a8%d9%8a%d8%af-%d9%87%d9%8a%d8%aa/' },
+            { name: 'فايلنت (Vaillant)', cat: 'heaters', url: 'https://egyptsrvice.com/brands/%d8%b5%d9%8a%d8%a7%d9%86%d8%a9-%d9%81%d8%a7%d9%8a%d9%84%d9%86%d8%aa/' },
+            { name: 'ريدرينج (Redring)', cat: 'heaters', url: 'https://egyptsrvice.com/brands/%d8%b5%d9%8a%d8%a7%d9%86%d8%a9-%d8%b1%d9%8a%d8%af%d8%b1%d9%8a%d9%86%d8%ac/' },
+            { name: 'فيتو (Vito)', cat: 'heaters', url: 'https://egyptsrvice.com/brands/%d8%b5%d9%8a%d8%a7%d9%86%d8%a9-%d9%81%d9%8a%d8%aa%d9%88/' },
+            { name: 'دايو (Daewoo)', cat: 'cooling', url: 'https://egyptsrvice.com/brands/%d8%b5%d9%8a%d8%a7%d9%86%d8%a9-%d8%af%d8%a7%d9%8a%d9%88/' },
+            { name: 'وايرلبول (Whirlpool)', cat: 'laundry', url: 'https://egyptsrvice.com/brands/%d8%b5%d9%8a%d8%a7%d9%86%d8%a9-%d9%88%d9%8a%d8%b1%d9%84%d8%a8%d9%88%d9%84/' },
+            { name: 'ألاسكا (Alaska)', cat: 'cooling', url: 'https://egyptsrvice.com/brands/%d8%b5%d9%8a%d8%a7%d9%86%d8%a9-%d8%a7%d9%84%d8%a7%d8%b3%d9%83%d8%a7/' },
+            { name: 'سامسونج (Samsung)', cat: 'screens', url: 'https://egyptsrvice.com/brands/%d8%b5%d9%8a%d8%a7%d9%86%d8%a9-%d8%b3%d8%a7%d9%85%d8%b3%d9%88%d9%86%d8%ac/' },
+            { name: 'هامبورج (Hamburg)', cat: 'cooling', url: 'https://egyptsrvice.com/brands/%d8%b5%d9%8a%d8%a7%d9%86%d8%a9-%d9%87%d8%a7%d9%85%d8%a8%d9%88%d8%b1%d8%ac/' },
+            { name: 'إل جي (LG)', cat: 'laundry', url: 'https://egyptsrvice.com/brands/%d8%b5%d9%8a%d8%a7%d9%86%d8%a9-%d8%a7%d9%84-%d8%ac%d9%8a/' },
+            { name: 'بيكو (Beko)', cat: 'laundry', url: 'https://egyptsrvice.com/brands/%d8%b5%d9%8a%d8%a7%d9%86%d8%a9-%d8%a8%d9%8a%d9%83%d9%88/' },
+            { name: 'اسكيمو', cat: 'cooling', url: 'https://egyptsrvice.com/brands/%d8%b5%d9%8a%d8%a7%d9%86%d8%a9-%d8%a7%d8%b3%d9%83%d9%8a%d9%85%d9%88/' },
+            { name: 'ايبرنا', cat: 'laundry', url: 'https://egyptsrvice.com/brands/%d8%b5%d9%8a%d8%a7%d9%86%d8%a9-%d8%a7%d9%8a%d8%a8%d8%b1%d9%86%d8%a7/' },
+            { name: 'وايت بوينت (White Point)', cat: 'cooling', url: 'https://egyptsrvice.com/brands/%d9%88%d8%a7%d9%8a%d8%aa-%d8%a8%d9%88%d9%8a%d9%86%d8%aa/' },
+            { name: 'الكتروستار (Electrostar)', cat: 'cooling', url: 'https://egyptsrvice.com/brands/%d8%b5%d9%8a%d8%a7%d9%86%d8%a9-%d8%a7%d9%84%d9%83%d8%aa%d8%b1%d9%88%d8%b3%d8%aa%d8%a7%d8%b1/' },
+            { name: 'يونيون إير (Unionaire)', cat: 'cooling', url: 'https://egyptsrvice.com/brands/%d8%b5%d9%8a%d8%a7%d9%86%d8%a9-%d9%8a%d9%88%d9%86%d9%8a%d9%88%d9%86-%d8%a7%d9%8a%d8%b1/' },
+            { name: 'فريجيدير (Frigidaire)', cat: 'cooling', url: 'https://egyptsrvice.com/brands/%d8%b5%d9%8a%d8%a7%d9%86%d8%a9-%d9%81%d8%b1%d9%8a%d8%ac%d9%8a%d8%af%d9%8a%d8%b1/' },
+            { name: 'يونيفرسال (Universal)', cat: 'heaters', url: 'https://egyptsrvice.com/brands/%d8%b5%d9%8a%d8%a7%d9%86%d8%a9-%d9%8a%d9%88%d9%86%d9%8a%d9%81%d8%b1%d8%b3%d8%a7%d9%84/' },
+            { name: 'أدميرال (Admiral)', cat: 'cooling', url: 'https://egyptsrvice.com/brands/%d8%b5%d9%8a%d8%a7%d9%86%d8%a9-%d8%a7%d8%af%d9%85%d9%8a%d8%b1%d8%a7%d9%84/' },
+            { name: 'جنرال إلكتريك (General Electric)', cat: 'cooling', url: 'https://egyptsrvice.com/brands/%d8%b5%d9%8a%d8%a7%d9%86%d8%a9-%d8%ac%d9%86%d8%b1%d8%a7%d9%84-%d8%a7%d9%84%d9%8a%d9%83%d8%aa%d8%b1%d9%8a%d9%83/' },
+            { name: 'هيتاشي (Hitachi)', cat: 'cooling', url: 'https://egyptsrvice.com/brands/%d8%b5%d9%8a%d8%a7%d9%86%d8%a9-%d9%87%d9%8a%d8%aa%d8%a7%d8%b4%d9%8a/' },
+            { name: 'هاير (Haier)', cat: 'cooling', url: 'https://egyptsrvice.com/brands/%d8%b5%d9%8a%d8%a7%d9%86%d8%a9-%d9%87%d8%a7%d9%8a%d8%b1/' },
+            { name: 'شارب (Sharp)', cat: 'cooling', url: 'https://egyptsrvice.com/brands/%d8%b5%d9%8a%d8%a7%d9%86%d8%a9-%d8%b4%d8%a7%d8%b1%d8%a8/' },
+            { name: 'وايت وستنجهاوس (White-Westinghouse)', cat: 'cooling', url: 'https://egyptsrvice.com/brands/%d8%b5%d9%8a%d8%a7%d9%86%d8%a9-%d9%88%d8%a7%d9%8a%d8%aa-%d9%88%d8%b3%d8%aa%d9%86%d8%ac%d9%87%d8%a7%d9%88%d8%b3/' },
+            { name: 'هاي سينس (Hisense)', cat: 'screens', url: 'https://egyptsrvice.com/brands/%d8%b5%d9%8a%d8%a7%d9%86%d8%a9-%d9%87%d8%a7%d9%8a%d8%b3%d9%86%d8%b3/' },
+            { name: 'باساب (Passap)', cat: 'cooling', url: 'https://egyptsrvice.com/brands/%d8%b5%d9%8a%d8%a7%d9%86%d8%a9-%d8%a8%d8%a7%d8%b3%d8%a7%d8%a8/' },
+            { name: 'كلفينيتور (Kelvinator)', cat: 'cooling', url: 'https://egyptsrvice.com/brands/%d8%b5%d9%8a%d8%a7%d9%86%d8%a9-%d9%83%d9%84%d9%81%d9%8a%d9%86%d9%8a%d8%aa%d9%88%d8%b1/' },
+            { name: 'ايس برج (Iceberg)', cat: 'cooling', url: 'https://egyptsrvice.com/brands/%d8%b5%d9%8a%d8%a7%d9%86%d8%a9-%d8%a7%d9%8a%d8%b3%d8%a8%d8%b1%d8%ac/' },
+            { name: 'إنديست (Indesit)', cat: 'laundry', url: 'https://egyptsrvice.com/brands/%d8%b5%d9%8a%d8%a7%d9%86%d8%a9-%d8%a7%d9%86%d8%af%d8%b3%d8%aa/' },
+            { name: 'كاندي (Candy)', cat: 'laundry', url: 'https://egyptsrvice.com/brands/%D8%B5%D9%8A%D8%A7%D9%86%D8%A9-%D9%83%D8%A7%D9%86%D8%AF%D9%8A' },
+            { name: 'فريش (Fresh)', cat: 'cooling', url: 'https://egyptsrvice.com/brands/%d8%b5%d9%8a%d8%a7%d9%86%d8%a9-%d9%81%d8%b1%d9%8a%d8%b4/' },
+            { name: 'بومان (Bomann)', cat: 'screens', url: 'https://egyptsrvice.com/brands/%d8%b5%d9%8a%d8%a7%d9%86%d8%a9-%d8%a8%d9%88%d9%85%d8%a7%d9%86/' },
+            { name: 'نورج (Norge)', cat: 'cooling', url: 'https://egyptsrvice.com/brands/%d8%b5%d9%8a%d8%a7%d9%86%d8%a9-%d9%86%d9%88%d8%b1%d8%ac/' },
+            { name: 'أريستون (Ariston)', cat: 'laundry', url: 'https://egyptsrvice.com/brands/%d8%b5%d9%8a%d8%a7%d9%86%d8%a9-%d8%a7%d8%b1%d9%8a%d8%b3%d8%aa%d9%88%d9%86/' },
+            { name: 'مايتاج (Maytag)', cat: 'laundry', url: 'https://egyptsrvice.com/brands/%d8%b5%d9%8a%d8%a7%d9%86%d8%a9-%d9%85%d9%8a%d8%aa%d8%a7%d8%ac/' },
+            { name: 'زانوسي (Zanussi)', cat: 'laundry', url: 'https://egyptsrvice.com/brands/%d8%b5%d9%8a%d8%a7%d9%86%d8%a9-%d8%b2%d8%a7%d9%86%d9%88%d8%b3%d9%8a/' },
+            { name: 'جي ام سى (GMC)', cat: 'heaters', url: 'https://egyptsrvice.com/brands/%d8%b5%d9%8a%d8%a7%d9%86%d8%a9-%d8%ac%d9%8a-%d8%a7%d9%85-%d8%b3%d9%8a/' },
+            { name: 'شتيبل إلترون (Stiebel Eltron)', cat: 'heaters', url: 'https://egyptsrvice.com/brands/%d8%b5%d9%8a%d8%a7%d9%86%d8%a9-%d8%b4%d8%aa%d9%8a%d8%a8%d9%84-%d8%a7%d9%84%d8%aa%d8%b1%d9%88%d9%86/' },
+            { name: 'توشيبا (Toshiba)', cat: 'cooling', url: 'https://egyptsrvice.com/brands/%d8%b5%d9%8a%d8%a7%d9%86%d8%a9-%d8%aa%d9%88%d8%b4%d9%8a%d8%a8%d8%a7/' },
+            { name: 'كريازي (Kiriazi)', cat: 'cooling', url: 'https://egyptsrvice.com/brands/%d8%b5%d9%8a%d8%a7%d9%86%d8%a9-%d9%83%d8%b1%d9%8a%d8%a7%d8%b2%d9%8a/' },
+            { name: 'وايت ويل (White Whale)', cat: 'laundry', url: 'https://egyptsrvice.com/brands/%d8%b5%d9%8a%d8%a7%d9%86%d8%a9-%d9%88%d8%a7%d9%8a%d8%aa-%d9%88%d9%8a%d9%84/' },
+            { name: 'سيم (SIM)', cat: 'screens', url: 'https://egyptsrvice.com/brands/%d8%b5%d9%8a%d8%a7%d9%86%d8%a9-%d8%b3%d9%8a%d9%85/' },
+            { name: 'هوفر (Hoover)', cat: 'laundry', url: 'https://egyptsrvice.com/brands/%d8%b5%d9%8a%d8%a7%d9%86%d8%a9-%d9%87%d9%88%d9%81%d8%b1/' },
+            { name: 'جابسون (Gibson)', cat: 'cooling', url: 'https://egyptsrvice.com/brands/%d8%b5%d9%8a%d8%a7%d9%86%d8%a9-%d8%ac%d9%8a%d8%a8%d8%b3%d9%88%d9%86-%d8%a7%d9%84%d9%85%d8%b9%d8%aa%d9%85%d8%af%d8%a9/' },
+            { name: 'فاجور (Fagor)', cat: 'laundry', url: 'https://egyptsrvice.com/brands/%d8%b5%d9%8a%d8%a7%d9%86%d8%a9-%d9%81%d8%a7%d8%ac%d9%88%d8%b1/' },
+            { name: 'كارير (Carrier)', cat: 'cooling', url: 'https://egyptsrvice.com/brands/%d8%b5%d9%8a%d8%a7%d9%86%d8%a9-%d9%83%d8%a7%d8%b1%d9%8a%d9%8a%d8%b1-%d8%a7%d9%84%d9%85%d8%b9%d8%aa%d9%85%d8%af%d8%a9/' }
+        ];
+
+        // 3) موسوعة الأعطال (10 أقسام وروابط حرفية)
+        const FAULT_CATEGORIES = [
+            {
+                id: 'fridge',
+                title: 'أعطال الثلاجات الشائعة',
+                hubUrl: 'https://egyptsrvice.com/%D8%A3%D8%B9%D8%B7%D8%A7%D9%84/%D8%A7%D9%84%D8%AB%D9%84%D8%A7%D8%AC%D8%A7%D8%AA/',
+                items: [
+                    { title: 'الثلاجة لا تبرد نهائيًا', url: 'https://egyptsrvice.com/%D8%A3%D8%B9%D8%B7%D8%A7%D9%84/%D8%A7%D9%84%D8%AB%D9%84%D8%A7%D8%AC%D8%A7%D8%AA/%D8%A7%D9%84%D8%AB%D9%84%D8%A7%D8%AC%D8%A9-%D9%84%D8%A7-%D8%AA%D8%A8%D8%B1%D8%AF-%D9%86%D9%87%D8%A7%D8%A6%D9%8A%D8%A7%D9%8B/' },
+                    { title: 'التبريد ضعيف في الكابينة السفلية', url: 'https://egyptsrvice.com/%d8%a3%d8%b9%d8%b7%d8%a7%d9%84/%d8%a7%d9%84%d8%ab%d9%84%d8%a7%d8%ac%d8%a7%d8%aa/%d8%a7%d9%84%d8%aa%d8%a8%d8%b1%d9%8a%d8%af-%d8%b6%d8%b9%d9%8a%d9%81-%d9%81%d9%8a-%d8%a7%d9%84%d9%83%d8%a7%d8%a8%d9%8a%d9%86%d8%a9-%d8%a7%d9%84%d8%b3%d9%81%d9%84%d9%8a%d8%a9/' },
+                    { title: 'تراكم ثلج كثيف في الفريزر', url: 'https://egyptsrvice.com/%d8%a3%d8%b9%d8%b7%d8%a7%d9%84/%d8%a7%d9%84%d8%ab%d9%84%d8%a7%d8%ac%d8%a7%d8%aa/%d8%aa%d8%b1%d8%a7%d9%83%d9%85-%d8%ab%d9%84%d8%ac-%d9%83%d8%ab%d9%8a%d9%81-%d9%81%d9%8a-%d8%a7%d9%84%d9%81%d8%b1%d9%8a%d8%b2%d8%b1/' },
+                    { title: 'تسريب مياه أسفل الثلاجة', url: 'https://egyptsrvice.com/%D8%A3%D8%B9%D8%B7%D8%A7%D9%84/%D8%A7%D9%84%D8%AB%D9%84%D8%A7%D8%AC%D8%A7%D8%AA/%D8%AA%D8%B3%D8%B1%D9%8A%D8%A8-%D9%85%D9%8A%D8%A7%D9%87-%D8%A3%D8%B3%D9%81%D9%84-%D8%A7%D9%84%D8%AB%D9%84%D8%A7%D8%AC%D8%A9/' },
+                    { title: 'صوت طقطقة أو اهتزاز مرتفع في الثلاجة', url: 'https://egyptsrvice.com/%d8%b7%d9%82%d8%b7%d9%82%d8%a9-%d9%88%d8%a7%d9%87%d8%aa%d8%b2%d8%a7%d8%b2-%d8%a7%d9%84%d8%ab%d9%84%d8%a7%d8%ac%d8%a9/' },
+                    { title: 'صوت زن مستمر من الموتور', url: 'https://egyptsrvice.com/%D8%A3%D8%B9%D8%B7%D8%A7%D9%84/%D8%A7%D9%84%D8%AB%D9%84%D8%A7%D8%AC%D8%A7%D8%AA/%D8%B2%D9%86-%D9%85%D8%B3%D8%AA%D9%85%D8%B1-%D9%85%D9%86-%D8%A7%D9%84%D9%85%D9%88%D8%AA%D9%88%D8%B1/' },
+                    { title: 'الموتور يفصل ويشتغل بسرعة', url: 'https://egyptsrvice.com/%d8%a7%d9%84%d9%85%d9%88%d8%aa%d9%88%d8%b1-%d9%8a%d9%81%d8%b5%d9%84-%d9%88%d9%8a%d8%b4%d8%aa%d8%ba%d9%84-%d8%a8%d8%b3%d8%b1%d8%b9%d8%a9/' },
+                    { title: 'لمبة الثلاجة شغالة والتبريد متوقف', url: 'https://egyptsrvice.com/%d8%a3%d8%b9%d8%b7%d8%a7%d9%84/%d8%a7%d9%84%d8%ab%d9%84%d8%a7%d8%ac%d8%a7%d8%aa/%d9%84%d9%85%d8%a8%d8%a9-%d8%b4%d8%ba%d8%a7%d9%84%d8%a9-%d9%88%d8%a7%d9%84%d8%aa%d8%a8%d8%b1%d9%8a%d8%af-%d9%85%d8%aa%d9%88%d9%82%d9%81/' },
+                    { title: 'فصل الفيوز عند التشغيل', url: 'https://egyptsrvice.com/%d8%a3%d8%b9%d8%b7%d8%a7%d9%84/%d8%a7%d9%84%d8%ab%d9%84%d8%a7%d8%ac%d8%a7%d8%aa/%d9%81%d8%b5%d9%84-%d8%a7%d9%84%d9%81%d9%8a%d9%88%d8%b2-%d8%ab%d9%84%d8%a7%d8%ac%d8%a9/' },
+                    { title: 'باب الثلاجة لا يغلق بإحكام', url: 'https://egyptsrvice.com/%d8%a3%d8%b9%d8%b7%d8%a7%d9%84/%d8%a7%d9%84%d8%ab%d9%84%d8%a7%d8%ac%d8%a7%d8%aa/%d8%a8%d8%a7%d8%a8-%d8%a7%d9%84%d8%ab%d9%84%d8%a7%d8%ac%d8%a9-%d9%84%d8%a7-%d9%8a%d8%ba%d9%84%d9%82/' },
+                    { title: 'روائح كريهة مستمرة في الثلاجة', url: 'https://egyptsrvice.com/%d8%b1%d9%88%d8%a7%d8%a6%d8%ad-%d8%a7%d9%84%d8%ab%d9%84%d8%a7%d8%ac%d8%a9/' },
+                    { title: 'تكون شبورة أو مياه على الزجاج/الأرفف', url: 'https://egyptsrvice.com/%d8%a3%d8%b9%d8%b7%d8%a7%d9%84/%d8%a7%d9%84%d8%ab%d9%84%d8%a7%d8%ac%d8%a7%d8%aa/%d8%b4%d8%a8%d9%88%d8%b1%d8%a9-%d8%a3%d9%88-%d9%85%d9%8a%d8%a7%d9%87-%d8%b9%d9%84%d9%89-%d8%a3%d8%b1%d9%81%d9%81-%d8%a7%d9%84%d8%ab%d9%84%d8%a7%d8%ac%d8%a9/' },
+                    { title: 'الشاشة أو لوحة التحكم تعرض كود خطأ', url: 'https://egyptsrvice.com/%d8%a3%d8%b9%d8%b7%d8%a7%d9%84/%d8%a7%d9%84%d8%ab%d9%84%d8%a7%d8%ac%d8%a7%d8%aa/%d9%83%d9%88%d8%af-%d8%ae%d8%b7%d8%a3-%d8%a7%d9%84%d8%ab%d9%84%d8%a7%d8%ac%d8%a9/' },
+                    { title: 'سخونة غير طبيعية في الجوانب', url: 'https://egyptsrvice.com/%d8%b3%d8%ae%d9%88%d9%86%d8%a9-%d8%ac%d9%88%d8%a7%d9%86%d8%a8-%d8%a7%d9%84%d8%ab%d9%84%d8%a7%d8%ac%d8%a9/' },
+                    { title: 'الفريزر يجمد والثلاجة تحت دافئة', url: 'https://egyptsrvice.com/%d9%81%d8%b1%d9%8a%d8%b2%d8%b1-%d9%8a%d8%ac%d9%85%d8%af-%d8%ab%d9%84%d8%a7%d8%ac%d8%a9-%d8%af%d8%a7%d9%81%d8%a6%d8%a9/' }
+                ]
+            },
+            {
+                id: 'freezer',
+                title: 'أعطال الديب فريزر',
+                hubUrl: 'https://egyptsrvice.com/%d8%a3%d8%b9%d8%b7%d8%a7%d9%84/%d8%af%d9%8a%d8%a8-%d9%81%d8%b1%d9%8a%d8%b2%d8%b1/',
+                items: [
+                    { title: 'الديب فريزر لا يجمد', url: 'https://egyptsrvice.com/%d8%a3%d8%b9%d8%b7%d8%a7%d9%84/%d8%af%d9%8a%d8%a8-%d9%81%d8%b1%d9%8a%d8%b2%d8%b1/%d8%a7%d9%84%d8%af%d9%8a%d8%a8-%d9%81%d8%b1%d9%8a%d8%b2%d8%b1-%d9%84%d8%a7-%d9%8a%d8%ac%d9%85%d8%af/' },
+                    { title: 'تراكم ثلج الديب فريزر نوفروست', url: 'https://egyptsrvice.com/%d8%a3%d8%b9%d8%b7%d8%a7%d9%84/%d8%af%d9%8a%d8%a8-%d9%81%d8%b1%d9%8a%d8%b2%d8%b1/%d8%aa%d8%b1%d8%a7%d9%83%d9%85-%d8%ab%d9%84%d8%ac-%d8%a7%d9%84%d8%af%d9%8a%d8%a8-%d9%81%d8%b1%d9%8a%d8%b2%d8%b1-%d9%86%d9%88%d9%81%d8%b1%d9%88%d8%b3%d8%aa/' },
+                    { title: 'الديب فريزر لا يفصل', url: 'https://egyptsrvice.com/%d8%a3%d8%b9%d8%b7%d8%a7%d9%84/%d8%af%d9%8a%d8%a8-%d9%81%d8%b1%d9%8a%d8%b2%d8%b1/%d8%a7%d9%84%d8%af%d9%8a%d8%a8-%d9%81%d8%b1%d9%8a%d8%b2%d8%b1-%d9%84%d8%a7-%d9%8a%d9%81%d8%b5%d9%84/' },
+                    { title: 'طقطقة موتور الديب فريزر', url: 'https://egyptsrvice.com/%D8%A3%D8%B9%D8%B7%D8%A7%D9%84/%D8%AF%D9%8A%D8%A8-%D9%81%D8%B1%D9%8A%D8%B2%D8%B1/%D8%B7%D9%82%D8%B7%D9%82%D8%A9-%D9%85%D9%88%D8%AA%D9%88%D8%B1-%D8%A7%D9%84%D8%AF%D9%8A%D8%A8-%D9%81%D8%B1%D9%8A%D8%B2%D8%B1/' },
+                    { title: 'ظهور لمبة التحذير الحمراء أو كود خطأ على الشاشة', url: 'https://egyptsrvice.com/%d8%a3%d8%b9%d8%b7%d8%a7%d9%84/%d8%af%d9%8a%d8%a8-%d9%81%d8%b1%d9%8a%d8%b2%d8%b1/%d9%84%d9%85%d8%a8%d8%a9-%d8%a7%d9%84%d8%aa%d8%ad%d8%b0%d9%8a%d8%b1-%d9%83%d9%88%d8%af-%d8%ae%d8%b7%d8%a3-%d8%a7%d9%84%d8%af%d9%8a%d8%a8/' },
+                    { title: 'تسريب مياه أسفل الديب فريزر', url: 'https://egyptsrvice.com/%d8%aa%d8%b3%d8%b1%d9%8a%d8%a8-%d9%85%d9%8a%d8%a7%d9%87-%d8%a3%d8%b3%d9%81%d9%84/' },
+                    { title: 'باب الديب فريزر لا يغلق بإحكام أو الجوان تالف', url: 'https://egyptsrvice.com/%D8%A3%D8%B9%D8%B7%D8%A7%D9%84/%D8%AF%D9%8A%D8%A8-%D9%81%D8%B1%D9%8A%D8%B2%D8%B1/%D8%A8%D8%A7%D8%A8-%D8%A7%D9%84%D8%AF%D9%8A%D8%A8-%D9%81%D8%B1%D9%8A%D8%B2%D8%B1-%D9%84%D8%A7-%D9%8A%D8%BA%D9%84%D9%82/' }
+                ]
+            },
+            {
+                id: 'ac',
+                title: 'أعطال التكييف',
+                hubUrl: 'https://egyptsrvice.com/%d8%a3%d8%b9%d8%b7%d8%a7%d9%84/%d8%aa%d9%83%d9%8a%d9%8a%d9%81/',
+                items: [
+                    { title: 'ضعف تبريد التكييف في مصر', url: 'https://egyptsrvice.com/%d8%a3%d8%b9%d8%b7%d8%a7%d9%84/%d8%aa%d9%83%d9%8a%d9%8a%d9%81/%d8%b6%d8%b9%d9%81-%d8%aa%d8%a8%d8%b1%d9%8a%d8%af-%d8%a7%d9%84%d8%aa%d9%83%d9%8a%d9%8a%d9%81/' },
+                    { title: 'تنقيط مياه التكييف من الداخل', url: 'https://egyptsrvice.com/%d8%a3%d8%b9%d8%b7%d8%a7%d9%84/%d8%aa%d9%83%d9%8a%d9%8a%d9%81/%d8%aa%d9%86%d9%82%d9%8a%d8%b7-%d9%85%d9%8a%d8%a7%d9%87-%d8%a7%d9%84%d8%aa%d9%83%d9%8a%d9%8a%d9%81-%d9%85%d9%86-%d8%a7%d9%84%d8%af%d8%a7%d8%ae%d9%84/' },
+                    { title: 'فصل الكمبروسر وتوقف التكييف', url: 'https://egyptsrvice.com/%d8%a3%d8%b9%d8%b7%d8%a7%d9%84/%d8%aa%d9%83%d9%8a%d9%8a%d9%81/%d9%81%d8%b5%d9%84-%d8%a7%d9%84%d9%83%d9%85%d8%a8%d8%b1%d9%88%d8%b3%d8%b1/' },
+                    { title: 'تزييق واهتزاز التكييف', url: 'https://egyptsrvice.com/%d8%a3%d8%b9%d8%b7%d8%a7%d9%84/%d8%aa%d9%83%d9%8a%d9%8a%d9%81/%d8%aa%d8%b2%d9%8a%d9%8a%d9%82-%d9%88%d8%a7%d9%87%d8%aa%d8%b2%d8%a7%d8%b2-%d8%a7%d9%84%d8%aa%d9%83%d9%8a%d9%8a%d9%81/' },
+                    { title: 'صيانة كود خطأ التكييف', url: 'https://egyptsrvice.com/%d8%a3%d8%b9%d8%b7%d8%a7%d9%84/%d8%aa%d9%83%d9%8a%d9%8a%d9%81/%d8%b5%d9%8a%d8%a7%d9%86%d8%a9-%d9%83%d9%88%d8%af-%d8%ae%d8%b7%d8%a3-%d8%a7%d9%84%d8%aa%d9%83%d9%8a%d9%8a%d9%81/' }
+                ]
+            },
+            {
+                id: 'heater',
+                title: 'أعطال السخانات',
+                hubUrl: 'https://egyptsrvice.com/%d8%a3%d8%b9%d8%b7%d8%a7%d9%84/%d8%b3%d8%ae%d8%a7%d9%86%d8%a7%d8%aa/',
+                items: [
+                    { title: 'ضعف أو انعدام تسخين السخان', url: 'https://egyptsrvice.com/%d8%a3%d8%b9%d8%b7%d8%a7%d9%84/%d8%b3%d8%ae%d8%a7%d9%86%d8%a7%d8%aa/%d8%b6%d8%b9%d9%81-%d8%a3%d9%88-%d8%a7%d9%86%d8%b9%d8%af%d8%a7%d9%85-%d8%aa%d8%b3%d8%ae%d9%8a%d9%86-%d8%a7%d9%84%d8%b3%d8%ae%d8%a7%d9%86/' },
+                    { title: 'صيانة ثرموستات السخان والفصل المتكرر', url: 'https://egyptsrvice.com/%d8%ab%d8%b1%d9%85%d9%88%d8%b3%d8%aa%d8%a7%d8%aa-%d8%a7%d9%84%d8%b3%d8%ae%d8%a7%d9%86-%d9%88%d8%a7%d9%84%d9%81%d8%b5%d9%84/' },
+                    { title: 'تسريب وتنقيط مياه السخان', url: 'https://egyptsrvice.com/%d8%a3%d8%b9%d8%b7%d8%a7%d9%84/%d8%b3%d8%ae%d8%a7%d9%86%d8%a7%d8%aa/%d8%aa%d8%b3%d8%b1%d9%8a%d8%a8-%d9%88%d8%aa%d9%86%d9%82%d9%8a%d8%b7-%d9%85%d9%8a%d8%a7%d9%87-%d8%a7%d9%84%d8%b3%d8%ae%d8%a7%d9%86/' }
+                ]
+            },
+            {
+                id: 'tv',
+                title: 'أعطال الشاشات',
+                hubUrl: 'https://egyptsrvice.com/%d8%a3%d8%b9%d8%b7%d8%a7%d9%84/%d8%b4%d8%a7%d8%b4%d8%a7%d8%aa/',
+                items: [
+                    { title: 'شاشة صوت بدون صورة', url: 'https://egyptsrvice.com/%D8%A3%D8%B9%D8%B7%D8%A7%D9%84/%D8%B4%D8%A7%D8%B4%D8%A7%D8%AA/%D8%B4%D8%A7%D8%B4%D8%A9-%D8%B5%D9%88%D8%AA-%D8%A8%D8%AF%D9%88%D9%86-%D8%B5%D9%88%D8%B1%D8%A9/' },
+                    { title: 'خطوط ملونة أو بقع مظلمة على الشاشة', url: 'https://egyptsrvice.com/%d8%a3%d8%b9%d8%b7%d8%a7%d9%84/%d8%b4%d8%a7%d8%b4%d8%a7%d8%aa/%d8%ae%d8%b7%d9%88%d8%b7-%d9%85%d9%84%d9%88%d9%86%d8%a9-%d8%b9%d9%84%d9%89-%d8%a7%d9%84%d8%b4%d8%a7%d8%b4%d8%a9/' },
+                    { title: 'الشاشة لا تعمل نهائياً', url: 'https://egyptsrvice.com/%d8%a3%d8%b9%d8%b7%d8%a7%d9%84/%d8%b4%d8%a7%d8%b4%d8%a7%d8%aa/%d8%a7%d9%84%d8%b4%d8%a7%d8%b4%d8%a9-%d9%84%d8%a7-%d8%aa%d8%b9%d9%85%d9%84-%d9%86%d9%87%d8%a7%d8%a6%d9%8a%d8%a7%d9%8b/' },
+                    { title: 'تلف ذاكرة الفلاش: eMMC والسوفت وير 01016019116 - شاشات سمارت', url: 'https://egyptsrvice.com/%d8%a3%d8%b9%d8%b7%d8%a7%d9%84/%d8%b4%d8%a7%d8%b4%d8%a7%d8%aa/%d8%aa%d9%84%d9%81-%d8%b0%d8%a7%d9%83%d8%b1%d8%a9-%d8%a7%d9%84%d9%81%d9%84%d8%a7%d8%b4/' },
+                    { title: 'تعطل مداخل HDMI أو الصوت أو الواي فاي 01016019116', url: 'https://egyptsrvice.com/%d8%aa%d8%b9%d8%b7%d9%84-%d9%85%d8%af%d8%a7%d8%ae%d9%84-hdmi/' }
+                ]
+            },
+            {
+                id: 'washer',
+                title: 'أعطال الغسالات',
+                hubUrl: 'https://egyptsrvice.com/%d8%a3%d8%b9%d8%b7%d8%a7%d9%84/%d8%ba%d8%b3%d8%a7%d9%84%d8%a7%d8%aa/',
+                items: [
+                    { title: 'الغسالة لا تعمل نهائياً', url: 'https://egyptsrvice.com/%d8%a3%d8%b9%d8%b7%d8%a7%d9%84/%d8%ba%d8%b3%d8%a7%d9%84%d8%a7%d8%aa-%d9%81%d9%88%d9%82-%d8%a7%d8%aa%d9%88%d9%85%d8%a7%d8%aa%d9%8a%d9%83/%d8%a7%d9%84%d8%ba%d8%b3%d8%a7%d9%84%d8%a9-%d9%84%d8%a7-%d8%aa%d8%b9%d9%85%d9%84-%d9%86%d9%87%d8%a7%d8%a6%d9%8a%d8%a7%d9%8b/' },
+                    { title: 'الغسالة لا تسحب المياه', url: 'https://egyptsrvice.com/%d8%a3%d8%b9%d8%b7%d8%a7%d9%84/%d8%ba%d8%b3%d8%a7%d9%84%d8%a7%d8%aa-%d9%81%d9%88%d9%82-%d8%a7%d8%aa%d9%88%d9%85%d8%a7%d8%aa%d9%8a%d9%83/%d8%b9%d8%af%d9%85-%d8%b3%d8%ad%d8%a8-%d8%a7%d9%84%d9%85%d9%8a%d8%a7%d9%87-%d8%a7%d9%84%d8%ba%d8%b3%d8%a7%d9%84%d8%a9/' },
+                    { title: 'الغسالة لا تطرد المياه أو بطء الصرف', url: 'https://egyptsrvice.com/%d8%a3%d8%b9%d8%b7%d8%a7%d9%84/%d8%ba%d8%b3%d8%a7%d9%84%d8%a7%d8%aa-%d9%81%d9%88%d9%82-%d8%a7%d8%aa%d9%88%d9%85%d8%a7%d8%aa%d9%8a%d9%83/%d8%b9%d8%af%d9%85-%d8%b7%d8%b1%d8%af-%d8%a7%d9%84%d9%85%d9%8a%d8%a7%d9%87/' },
+                    { title: 'الغسالة لا تعصر', url: 'https://egyptsrvice.com/%d8%a7%d9%84%d8%ba%d8%b3%d8%a7%d9%84%d8%a9-%d9%84%d8%a7-%d8%aa%d8%b9%d8%b5%d8%b1/' },
+                    { title: 'اهتزاز عنيف أو تحرك الغسالة أثناء العصر', url: 'https://egyptsrvice.com/%d8%a3%d8%b9%d8%b7%d8%a7%d9%84/%d8%ba%d8%b3%d8%a7%d9%84%d8%a7%d8%aa-%d9%81%d9%88%d9%82-%d8%a7%d8%aa%d9%88%d9%85%d8%a7%d8%aa%d9%8a%d9%83/%d8%a7%d9%87%d8%aa%d8%b2%d8%a7%d8%b2-%d8%a7%d9%84%d8%ba%d8%b3%d8%a7%d9%84%d8%a9-%d9%81%d9%88%d9%82/' },
+                    { title: 'صوت خبط أو احتكاك معدني داخل الحلة', url: 'https://egyptsrvice.com/%d8%a3%d8%b9%d8%b7%d8%a7%d9%84/%d8%ba%d8%b3%d8%a7%d9%84%d8%a7%d8%aa-%d9%81%d9%88%d9%82-%d8%a7%d8%aa%d9%88%d9%85%d8%a7%d8%aa%d9%8a%d9%83/%d8%a7%d9%87%d8%aa%d8%b2%d8%a7%d8%b2-%d8%a7%d9%84%d8%ba%d8%b3%d8%a7%d9%84%d8%a9-%d9%81%d9%88%d9%82/' },
+                    { title: 'تسريب مياه من أسفل أو أمام الباب', url: 'https://egyptsrvice.com/%d8%a3%d8%b9%d8%b7%d8%a7%d9%84/%d8%ba%d8%b3%d8%a7%d9%84%d8%a7%d8%aa-%d9%81%d9%88%d9%82-%d8%a7%d8%aa%d9%88%d9%85%d8%a7%d8%aa%d9%8a%d9%83/%d8%aa%d8%b3%d8%b1%d9%8a%d8%a8-%d9%85%d9%8a%d8%a7%d9%87-%d8%a7%d9%84%d8%ba%d8%b3%d8%a7%d9%84%d8%a9/' },
+                    { title: 'باب الغسالة لا يفتح أو يغلق', url: 'https://egyptsrvice.com/%d8%a3%d8%b9%d8%b7%d8%a7%d9%84/%d8%ba%d8%b3%d8%a7%d9%84%d8%a7%d8%aa/%d8%a8%d8%a7%d8%a8-%d8%a7%d9%84%d8%ba%d8%b3%d8%a7%d9%84%d8%a9-%d9%84%d8%a7-%d9%8a%d9%81%d8%aa%d8%ad-%d8%a3%d9%88-%d9%8a%d8%ba%d9%84%d9%82/' },
+                    { title: 'المياه لا تسخن أثناء الدورة', url: 'https://egyptsrvice.com/%d8%a3%d8%b9%d8%b7%d8%a7%d9%84/%d8%ba%d8%b3%d8%a7%d9%84%d8%a7%d8%aa/%d8%a7%d9%84%d9%85%d9%8a%d8%a7%d9%87-%d9%84%d8%a7-%d8%aa%d8%b3%d8%ae%d9%86/' },
+                    { title: 'تعليق البرنامج أو تكرار الوقت', url: 'https://egyptsrvice.com/%d8%a3%d8%b9%d8%b7%d8%a7%d9%84/%d8%ba%d8%b3%d8%a7%d9%84%d8%a7%d8%aa-%d9%81%d9%88%d9%82-%d8%a7%d8%aa%d9%88%d9%85%d8%a7%d8%aa%d9%8a%d9%83/%d8%aa%d8%b9%d9%84%d9%8a%d9%82-%d8%a8%d8%b1%d9%86%d8%a7%d9%85%d8%ac-%d8%a7%d9%84%d8%ba%d8%b3%d8%a7%d9%84%d8%a9/' },
+                    { title: 'كود خطأ في الغسالة', url: 'https://egyptsrvice.com/%d9%83%d9%88%d8%af-%d8%ae%d8%b7%d8%a3-%d9%81%d9%8a-%d8%a7%d9%84%d8%ba%d8%b3%d8%a7%d9%84%d8%a9/' },
+                    { title: 'روائح كريهة أو بقايا مسحوق داخل الحلة', url: 'https://egyptsrvice.com/%d8%a3%d8%b9%d8%b7%d8%a7%d9%84/%d8%ba%d8%b3%d8%a7%d9%84%d8%a7%d8%aa/%d8%b1%d9%88%d8%a7%d8%a6%d8%ad-%d9%83%d8%b1%d9%8a%d9%87%d8%a9-%d9%81%d9%8a-%d8%a7%d9%84%d8%ba%d8%b3%d8%a7%d9%84%d8%a9/' },
+                    { title: 'فصل الكهرباء في الغسالة', url: 'https://egyptsrvice.com/%d8%a3%d8%b9%d8%b7%d8%a7%d9%84/%d8%ba%d8%b3%d8%a7%d9%84%d8%a7%d8%aa/%d9%81%d8%b5%d9%84-%d8%a7%d9%84%d9%83%d9%87%d8%b1%d8%a8%d8%a7%d8%a1-%d9%81%d9%8a-%d8%a7%d9%84%d8%ba%d8%b3%d8%a7%d9%84%d8%a9/' },
+                    { title: 'حلة الغسالة لا تدور: رغم سماع صوت المحرك', url: 'https://egyptsrvice.com/%d8%a3%d8%b9%d8%b7%d8%a7%d9%84/%d8%ba%d8%b3%d8%a7%d9%84%d8%a7%d8%aa/%d8%ad%d9%84%d8%a9-%d8%a7%d9%84%d8%ba%d8%b3%d8%a7%d9%84%d8%a9-%d9%84%d8%a7-%d8%aa%d8%af%d9%88%d8%b1/' },
+                    { title: 'تقطيع الملابس أو تلف الأقمشة', url: 'https://egyptsrvice.com/%d8%a3%d8%b9%d8%b7%d8%a7%d9%84/%d8%ba%d8%b3%d8%a7%d9%84%d8%a7%d8%aa/%d8%aa%d9%82%d8%b7%d9%8a%d8%b9-%d8%a7%d9%84%d9%85%d9%84%d8%a7%d8%a8%d8%b3-%d9%81%d9%8a-%d8%a7%d9%84%d8%ba%d8%b3%d8%a7%d9%84%d8%a9/' }
+                ]
+            },
+            {
+                id: 'top_washer',
+                title: 'أعطال الغسالات فوق أتوماتيك',
+                hubUrl: 'https://egyptsrvice.com/%d8%a3%d8%b9%d8%b7%d8%a7%d9%84/%d8%ba%d8%b3%d8%a7%d9%84%d8%a7%d8%aa-%d9%81%d9%88%d9%82-%d8%a7%d8%aa%d9%88%d9%85%d8%a7%d8%aa%d9%8a%d9%83/',
+                items: [
+                    { title: 'عدم طرد المياه', url: 'https://egyptsrvice.com/%d8%a3%d8%b9%d8%b7%d8%a7%d9%84/%d8%ba%d8%b3%d8%a7%d9%84%d8%a7%d8%aa-%d9%81%d9%88%d9%82-%d8%a7%d8%aa%d9%88%d9%85%d8%a7%d8%aa%d9%8a%d9%83/%d8%b9%d8%af%d9%85-%d8%b7%d8%b1%d8%af-%d8%a7%d9%84%d9%85%d9%8a%d8%a7%d9%87/' },
+                    { title: 'اهتزاز الغسالة فوق', url: 'https://egyptsrvice.com/%d8%a7%d9%87%d8%aa%d8%b2%d8%a7%d8%b2-%d8%a7%d9%84%d8%ba%d8%b3%d8%a7%d9%84%d8%a9-%d9%81%d9%88%d9%82/' },
+                    { title: 'عدم سحب المياه', url: 'https://egyptsrvice.com/%d8%a3%d8%b9%d8%b7%d8%a7%d9%84/%d8%ba%d8%b3%d8%a7%d9%84%d8%a7%d8%aa-%d9%81%d9%88%d9%82-%d8%a7%d8%aa%d9%88%d9%85%d8%a7%d8%aa%d9%8a%d9%83/%d8%b9%d8%af%d9%85-%d8%b3%d8%ad%d8%a8-%d8%a7%d9%84%d9%85%d9%8a%d8%a7%d9%87-%d8%a7%d9%84%d8%ba%d8%b3%d8%a7%d9%84%d8%a9/' },
+                    { title: 'توقف الغسالة فوق أتوماتيك', url: 'https://egyptsrvice.com/%d8%a3%d8%b9%d8%b7%d8%a7%d9%84/%d8%ba%d8%b3%d8%a7%d9%84%d8%a7%d8%aa-%d9%81%d9%88%d9%82-%d8%a7%d8%aa%d9%88%d9%85%d8%a7%d8%aa%d9%8a%d9%83/%d8%aa%d9%88%d9%82%d9%81-%d8%a7%d9%84%d8%ba%d8%b3%d8%a7%d9%84%d8%a9-%d9%81%d9%88%d9%82-%d8%a3%d8%aa%d9%88%d9%85%d8%a7%d8%aa%d9%8a%d9%83/' },
+                    { title: 'ظهور كود خطأ أو تعليق البرنامج', url: 'https://egyptsrvice.com/%d8%a3%d8%b9%d8%b7%d8%a7%d9%84/%d8%ba%d8%b3%d8%a7%d9%84%d8%a7%d8%aa-%d9%81%d9%88%d9%82-%d8%a7%d8%aa%d9%88%d9%85%d8%a7%d8%aa%d9%8a%d9%83/%d8%aa%d8%b9%d9%84%d9%8a%d9%82-%d8%a8%d8%b1%d9%86%d8%a7%d9%85%d8%ac-%d8%a7%d9%84%d8%ba%d8%b3%d8%a7%d9%84%d8%a9/' },
+                    { title: 'تسريب مياه الغسالة', url: 'https://egyptsrvice.com/%d8%a3%d8%b9%d8%b7%d8%a7%d9%84/%d8%ba%d8%b3%d8%a7%d9%84%d8%a7%d8%aa-%d9%81%d9%88%d9%82-%d8%a7%d8%aa%d9%88%d9%85%d8%a7%d8%aa%d9%8a%d9%83/%d8%aa%d8%b3%d8%b1%d9%8a%d8%a8-%d9%85%d9%8a%d8%a7%d9%87-%d8%a7%d9%84%d8%ba%d8%b3%d8%a7%d9%84%d8%a9/' }
+                ]
+            },
+            {
+                id: 'dryer',
+                title: 'أعطال المجفف',
+                hubUrl: 'https://egyptsrvice.com/%d8%a3%d8%b9%d8%b7%d8%a7%d9%84/%d9%85%d8%ac%d9%81%d9%81-%d9%85%d9%84%d8%a7%d8%a8%d8%b3/',
+                items: [
+                    { title: 'المجفف لا يسخن', url: 'https://egyptsrvice.com/%d8%a3%d8%b9%d8%b7%d8%a7%d9%84/%d9%85%d8%ac%d9%81%d9%81-%d9%85%d9%84%d8%a7%d8%a8%d8%b3/%d8%a7%d9%84%d9%85%d8%ac%d9%81%d9%81-%d9%84%d8%a7-%d9%8a%d8%b3%d8%ae%d9%86/' },
+                    { title: 'حلة المجفف لا تدور ؟ صيانة فورية 01016019116', url: 'https://egyptsrvice.com/%d8%a3%d8%b9%d8%b7%d8%a7%d9%84/%d9%85%d8%ac%d9%81%d9%81-%d9%85%d9%84%d8%a7%d8%a8%d8%b3/%d8%ad%d9%84%d8%a9-%d8%a7%d9%84%d9%85%d8%ac%d9%81%d9%81-%d9%84%d8%a7-%d8%aa%d8%af%d9%88%d8%b1/' },
+                    { title: 'طول زمن التجفيف ؟ اتصل 01016019116', url: 'https://egyptsrvice.com/%d8%a3%d8%b9%d8%b7%d8%a7%d9%84/%d9%85%d8%ac%d9%81%d9%81-%d9%85%d9%84%d8%a7%d8%a8%d8%b3/%d8%b7%d9%88%d9%84-%d8%b2%d9%85%d9%86-%d8%a7%d9%84%d8%aa%d8%ac%d9%81%d9%8a%d9%81/' },
+                    { title: 'صوت احتكاك المجفف', url: 'https://egyptsrvice.com/%d8%b5%d9%88%d8%aa-%d8%a7%d8%ad%d8%aa%d9%83%d8%a7%d9%83-%d8%a7%d9%84%d9%85%d8%ac%d9%81%d9%81/' },
+                    { title: 'تسريب مياه من أسفل المجفف أو امتلاء خزان التكثيف', url: 'https://egyptsrvice.com/%d8%a3%d8%b9%d8%b7%d8%a7%d9%84/%d9%85%d8%ac%d9%81%d9%81-%d9%85%d9%84%d8%a7%d8%a8%d8%b3/%d8%aa%d8%b3%d8%b1%d9%8a%d8%a8-%d9%85%d9%8a%d8%a7%d9%87-%d8%a7%d9%84%d9%85%d8%ac%d9%81%d9%81/' }
+                ]
+            },
+            {
+                id: 'microwave',
+                title: 'أعطال الميكروويف',
+                hubUrl: 'https://egyptsrvice.com/%d8%a3%d8%b9%d8%b7%d8%a7%d9%84/%d9%85%d9%8a%d9%83%d8%b1%d9%88%d9%88%d9%8a%d9%81/',
+                items: [
+                    { title: 'الميكروويف يضيء ولا يسخن — 01016019116', url: 'https://egyptsrvice.com/%D8%A3%D8%B9%D8%B7%D8%A7%D9%84/%D9%85%D9%8A%D9%83%D8%B1%D9%88%D9%88%D9%8A%D9%81/%D8%A7%D9%84%D9%85%D9%8A%D9%83%D8%B1%D9%88%D9%88%D9%8A%D9%81-%D9%8A%D8%B6%D9%8A%D8%A1-%D9%88%D9%84%D8%A7-%D9%8A%D8%B3%D8%AE%D9%86/' },
+                    { title: 'شرار داخل الميكروويف — 01016019116', url: 'https://egyptsrvice.com/%D8%A3%D8%B9%D8%B7%D8%A7%D9%84/%D9%85%D9%8A%D9%83%D8%B1%D9%88%D9%88%D9%8A%D9%81/%D8%B4%D8%B1%D8%A7%D8%B1-%D8%AF%D8%A7%D8%AE%D9%84-%D8%A7%D9%84%D9%85%D9%8A%D9%83%D8%B1%D9%88%D9%88%D9%8A%D9%81/' },
+                    { title: 'توقف الطبق الدوار في الميكروويف', url: 'https://egyptsrvice.com/%d8%aa%d9%88%d9%82%d9%81-%d8%a7%d9%84%d8%b7%d8%a8%d9%82-%d8%a7%d9%84%d8%af%d9%88%d8%a7%d8%b1-%d9%81%d9%8a-%d8%a7%d9%84%d9%85%d9%8a%d9%83%d8%b1%d9%88%d9%88%d9%8a%d9%81/' },
+                    { title: 'فصل الكهرباء أو احتراق الفيوز فور بدء التشغيل', url: 'https://egyptsrvice.com/%d8%a7%d9%84%d9%85%d9%8a%d9%83%d8%b1%d9%88%d9%88%d9%8a%d9%81-%d9%8a%d9%81%d8%b5%d9%84-%d8%a7%d9%84%d9%83%d9%87%d8%b1%d8%a8%d8%a7%d8%a1/' },
+                    { title: 'أزرار الميكروويف لا تستجيب', url: 'https://egyptsrvice.com/%d8%a3%d8%b2%d8%b1%d8%a7%d8%b1-%d8%a7%d9%84%d9%85%d9%8a%d9%83%d8%b1%d9%88%d9%88%d9%8a%d9%81-%d9%84%d8%a7-%d8%aa%d8%b3%d8%aa%d8%ac%d9%8a%d8%a8/' }
+                ]
+            },
+            {
+                id: 'instant_heater',
+                title: 'أعطال السخانات الفورية',
+                hubUrl: 'https://egyptsrvice.com/%d8%a3%d8%b9%d8%b7%d8%a7%d9%84/',
+                items: [
+                    { title: 'مياه باردة سخان فوري', url: 'https://egyptsrvice.com/%d8%a3%d8%b9%d8%b7%d8%a7%d9%84/%d8%b3%d8%ae%d8%a7%d9%86%d8%a7%d8%aa-%d9%81%d9%88%d8%b1%d9%8a%d8%a9/%d9%85%d9%8a%d8%a7%d9%87-%d8%a8%d8%a7%d8%b1%d8%af%d8%a9-%d8%b3%d8%ae%d8%a7%d9%86-%d9%81%d9%88%d8%b1%d9%8a/' },
+                    { title: 'فصل القاطع في سخان الفوري', url: 'https://egyptsrvice.com/%d8%a3%d8%b9%d8%b7%d8%a7%d9%84/%d8%b3%d8%ae%d8%a7%d9%86%d8%a7%d8%aa-%d9%81%d9%88%d8%b1%d9%8a%d8%a9/%d9%81%d8%b5%d9%84-%d8%a7%d9%84%d9%82%d8%a7%d8%b7%d8%b9-%d9%81%d9%8a-%d8%b3%d8%ae%d8%a7%d9%86-%d9%81%d9%88%d8%b1%d9%8a/' },
+                    { title: 'تذبذب حرارة السخان الفوري | 01016019116', url: 'https://egyptsrvice.com/%d8%aa%d8%b0%d8%a8%d8%b0%d8%a8-%d8%ad%d8%b1%d8%a7%d8%b1%d8%a9-%d8%a7%d9%84%d8%b3%d8%ae%d8%a7%d9%86-%d8%a7%d9%84%d9%81%d9%88%d8%b1%d9%8a/' },
+                    { title: 'ضعف تدفق المياه الساخنة سخان فوري', url: 'https://egyptsrvice.com/%d8%a3%d8%b9%d8%b7%d8%a7%d9%84/%d8%b3%d8%ae%d8%a7%d9%86%d8%a7%d8%aa-%d9%81%d9%88%d8%b1%d9%8a%d8%a9/%d8%b6%d8%b9%d9%81-%d8%aa%d8%af%d9%81%d9%82-%d8%a7%d9%84%d9%85%d9%8a%d8%a7%d9%87-%d8%a7%d9%84%d8%b3%d8%a7%d8%ae%d9%86%d8%a9-%d8%b3%d8%ae%d8%a7%d9%86-%d9%81%d9%88%d8%b1%d9%8a/' },
+                    { title: 'تسريب مياه سخان فوري', url: 'https://egyptsrvice.com/%d8%a3%d8%b9%d8%b7%d8%a7%d9%84/%d8%b3%d8%ae%d8%a7%d9%86%d8%a7%d8%aa-%d9%81%d9%88%d8%b1%d9%8a%d8%a9/%d8%aa%d8%b3%d8%b1%d9%8a%d8%a8-%d9%85%d9%8a%d8%a7%d9%87-%d8%b3%d8%ae%d8%a7%d9%86-%d9%81%d9%88%d8%b1%d9%8a/' },
+                    { title: 'انطفاء شاشة سخان فوري', url: 'https://egyptsrvice.com/%d8%a3%d8%b9%d8%b7%d8%a7%d9%84/%d8%b3%d8%ae%d8%a7%d9%86%d8%a7%d8%aa-%d9%81%d9%88%d8%b1%d9%8a%d8%a9/%d8%a7%d9%86%d8%b7%d9%81%d8%a7%d8%a1-%d8%b4%d8%a7%d8%b4%d8%a9-%d8%b3%d8%ae%d8%a7%d9%86-%d9%81%d9%88%d8%b1%d9%8a/' },
+                    { title: 'فصل حماية سخان فوري', url: 'https://egyptsrvice.com/%d8%a3%d8%b9%d8%b7%d8%a7%d9%84/%d8%b3%d8%ae%d8%a7%d9%86%d8%a7%d8%aa-%d9%81%d9%88%d8%b1%d9%8a%d8%a9/%d9%81%d8%b5%d9%84-%d8%ad%d9%85%d8%a7%d9%8a%d8%a9-%d8%b3%d8%ae%d8%a7%d9%86-%d9%81%d9%88%d8%b1%d9%8a/' },
+                    { title: 'سماع صوت أزيز أو فرقعة خفيفة داخل السخان', url: 'https://egyptsrvice.com/%d8%a3%d8%b9%d8%b7%d8%a7%d9%84/%d8%b3%d8%ae%d8%a7%d9%86%d8%a7%d8%aa-%d9%81%d9%88%d8%b1%d9%8a%d8%a9/%d8%b5%d9%88%d8%aa-%d8%a7%d8%b2%d9%8a%d8%b2-%d8%b3%d8%ae%d8%a7%d9%86-%d9%81%d9%88%d8%b1%d9%8a/' },
+                    { title: 'استمرار التسخين سخان فوري', url: 'https://egyptsrvice.com/%d8%a3%d8%b9%d8%b7%d8%a7%d9%84/%d8%b3%d8%ae%d8%a7%d9%86%d8%a7%d8%aa-%d9%81%d9%88%d8%b1%d9%8a%d8%a9/%d8%a7%d8%b3%d8%aa%d9%85%d8%b1%d8%a7%d8%b1-%d8%a7%d9%84%d8%aa%d8%b3%d8%ae%d9%8a%d9%86-%d8%b3%d8%ae%d8%a7%d9%86-%d9%81%d9%88%d8%b1%d9%8a/' },
+                    { title: 'سخونة كابل سخان فوري | 01016019116', url: 'https://egyptsrvice.com/%d8%a3%d8%b9%d8%b7%d8%a7%d9%84/%d8%b3%d8%ae%d8%a7%d9%86%d8%a7%d8%aa-%d9%81%d9%88%d8%b1%d9%8a%d8%a9/%d8%b3%d8%ae%d9%88%d9%86%d8%a9-%d9%83%d8%a7%d8%a8%d9%84-%d8%b3%d8%ae%d8%a7%d9%86-%d9%81%d9%88%d8%b1%d9%8a/' }
+                ]
+            }
+        ];
+
+        // 4) مناطق الخدمة (29 رابطاً حرفياً)
+        const REGIONS = [
+            { name: 'صيانة أجهزة منزلية', url: 'https://egyptsrvice.com/%d8%b5%d9%8a%d8%a7%d9%86%d8%a9-%d8%a7%d9%84%d8%a3%d8%ac%d9%87%d8%b2%d8%a9-%d8%a7%d9%84%d9%85%d9%86%d8%b2%d9%84%d9%8a%d8%a9/' },
+            { name: 'صيانة أجهزة منزلية الإسماعيلية', url: 'https://egyptsrvice.com/%d8%b5%d9%8a%d8%a7%d9%86%d8%a9-%d8%a3%d8%ac%d9%87%d8%b2%d8%a9-%d9%85%d9%86%d8%b2%d9%84%d9%8a%d8%a9-%d8%a7%d9%84%d8%a5%d8%b3%d9%85%d8%a7%d8%b9%d9%8a%d9%84%d9%8a%d8%a9/' },
+            { name: 'صيانة أجهزة منزلية البحر الأحمر', url: 'https://egyptsrvice.com/%d8%b5%d9%8a%d8%a7%d9%86%d8%a9-%d8%a3%d8%ac%d9%87%d8%b2%d8%a9-%d9%85%d9%86%d8%b2%d9%84%d9%8a%d8%a9-%d8%a7%d9%84%d8%a8%d8%ad%d8%b1-%d8%a7%d9%84%d8%a3%d8%ad%d9%85%d8%b1/' },
+            { name: 'صيانة أجهزة منزلية الساحل الشمالي', url: 'https://egyptsrvice.com/%d8%b5%d9%8a%d8%a7%d9%86%d8%a9-%d8%a3%d8%ac%d9%87%d8%b2%d8%a9-%d9%85%d9%86%d8%b2%d9%84%d9%8a%d8%a9-%d8%a7%d9%84%d8%b3%d8%a7%d8%ad%d9%84-%d8%a7%d9%84%d8%b4%d9%85%d8%a7%d9%84%d9%8a/' },
+            { name: 'صيانة أجهزة منزلية الوادي الجديد', url: 'https://egyptsrvice.com/%d8%b5%d9%8a%d8%a7%d9%86%d8%a9-%d8%a3%d8%ac%d9%87%d8%b2%d8%a9-%d9%85%d9%86%d8%b2%d9%84%d9%8a%d8%a9-%d8%a7%d9%84%d9%88%d8%a7%d8%af%d9%8a-%d8%a7%d9%84%d8%ac%d8%af%d9%8a%d8%af/' },
+            { name: 'صيانة أجهزة منزلية دمياط الجديدة', url: 'https://egyptsrvice.com/%d8%b5%d9%8a%d8%a7%d9%86%d8%a9-%d8%a3%d8%ac%d9%87%d8%b2%d8%a9-%d9%85%d9%86%d8%b2%d9%84%d9%8a%d8%a9-%d8%af%d9%85%d9%8a%d8%a7%d8%b7-%d8%a7%d9%84%d8%ac%d8%af%d9%8a%d8%af%d8%a9/' },
+            { name: 'صيانة أجهزة منزلية رأس البر', url: 'https://egyptsrvice.com/%d8%b5%d9%8a%d8%a7%d9%86%d8%a9-%d8%a3%d8%ac%d9%87%d8%b2%d8%a9-%d9%85%d9%86%d8%b2%d9%84%d9%8a%d8%a9-%d8%b1%d8%a3%d8%b3-%d8%a7%d9%84%d8%a8%d8%b1/' },
+            { name: 'صيانة أجهزة منزلية في أسوان', url: 'https://egyptsrvice.com/%d8%b5%d9%8a%d8%a7%d9%86%d8%a9-%d8%a3%d8%ac%d9%87%d8%b2%d8%a9-%d9%85%d9%86%d8%b2%d9%84%d9%8a%d8%a9-%d9%81%d9%8a-%d8%a3%d8%b3%d9%88%d8%a7%d9%86/' },
+            { name: 'صيانة أجهزة منزلية في أسيوط', url: 'https://egyptsrvice.com/%d8%b5%d9%8a%d8%a7%d9%86%d8%a9-%d8%a3%d8%ac%d9%87%d8%b2%d8%a9-%d9%85%d9%86%d8%b2%d9%84%d9%8a%d8%a9-%d9%81%d9%8a-%d8%a3%d8%b3%d9%8a%d9%88%d8%b7/' },
+            { name: 'صيانة أجهزة منزلية في الأقصر', url: 'https://egyptsrvice.com/%d8%b5%d9%8a%d8%a7%d9%86%d8%a9-%d8%a3%d8%ac%d9%87%d8%b2%d8%a9-%d9%85%d9%86%d8%b2%d9%84%d9%8a%d8%a9-%d9%81%d9%8a-%d8%a7%d9%84%d8%a3%d9%82%d8%b5%d8%b1/' },
+            { name: 'صيانة أجهزة منزلية في الإسكندرية', url: 'https://egyptsrvice.com/%d8%b5%d9%8a%d8%a7%d9%86%d8%a9-%d8%a3%d8%ac%d9%87%d8%b2%d8%a9-%d9%85%d9%86%d8%b2%d9%84%d9%8a%d8%a9-%d9%81%d9%8a-%d8%a7%d9%84%d8%a5%d8%b3%d9%83%d9%86%d8%af%d8%b1%d9%8a%d8%a9/' },
+            { name: 'صيانة أجهزة منزلية في البحيرة', url: 'https://egyptsrvice.com/%d8%b5%d9%8a%d8%a7%d9%86%d8%a9-%d8%a3%d8%ac%d9%87%d8%b2%d8%a9-%d9%85%d9%86%d8%b2%d9%84%d9%8a%d8%a9-%d9%81%d9%8a-%d8%a7%d9%84%d8%a8%d8%ad%d9%8a%d8%b1%d8%a9/' },
+            { name: 'صيانة أجهزة منزلية في الجيزة', url: 'https://egyptsrvice.com/%d8%b5%d9%8a%d8%a7%d9%86%d8%a9-%d8%a3%d8%ac%d9%87%d8%b2%d8%a9-%d9%85%d9%86%d8%b2%d9%84%d9%8a%d8%a9-%d9%81%d9%8a-%d8%a7%d9%84%d8%ac%d9%8a%d8%b2%d8%a9/' },
+            { name: 'صيانة أجهزة منزلية في الدقهلية', url: 'https://egyptsrvice.com/%d8%b5%d9%8a%d8%a7%d9%86%d8%a9-%d8%a3%d8%ac%d9%87%d8%b2%d8%a9-%d9%85%d9%86%d8%b2%d9%84%d9%8a%d8%a9-%d9%81%d9%8a-%d8%a7%d9%84%d8%af%d9%82%d9%87%d9%84%d9%8a%d8%a9/' },
+            { name: 'صيانة أجهزة منزلية في السويس', url: 'https://egyptsrvice.com/%d8%b5%d9%8a%d8%a7%d9%86%d8%a9-%d8%a3%d8%ac%d9%87%d8%b2%d8%a9-%d9%85%d9%86%d8%b2%d9%84%d9%8a%d8%a9-%d9%81%d9%8a-%d8%a7%d9%84%d8%b3%d9%88%d9%8a%d8%b3/' },
+            { name: 'صيانة أجهزة منزلية في الشرقية', url: 'https://egyptsrvice.com/%d8%b5%d9%8a%d8%a7%d9%86%d8%a9-%d8%a3%d8%ac%d9%87%d8%b2%d8%a9-%d9%85%d9%86%d8%b2%d9%84%d9%8a%d8%a9-%d9%81%d9%8a-%d8%a7%d9%84%d8%b4%d8%b1%d9%82%d9%8a%d8%a9/' },
+            { name: 'صيانة أجهزة منزلية في الغربية', url: 'https://egyptsrvice.com/%d8%b5%d9%8a%d8%a7%d9%86%d8%a9-%d8%a3%d8%ac%d9%87%d8%b2%d8%a9-%d9%85%d9%86%d8%b2%d9%84%d9%8a%d8%a9-%d9%81%d9%8a-%d8%a7%d9%84%d8%ba%d8%b1%d8%a8%d9%8a%d8%a9/' },
+            { name: 'صيانة أجهزة منزلية في الفيوم', url: 'https://egyptsrvice.com/%d8%b5%d9%8a%d8%a7%d9%86%d8%a9-%d8%a3%d8%ac%d9%87%d8%b2%d8%a9-%d9%85%d9%86%d8%b2%d9%84%d9%8a%d8%a9-%d9%81%d9%8a-%d8%a7%d9%84%d9%81%d9%8a%d9%88%d9%85/' },
+            { name: 'صيانة أجهزة منزلية في القاهرة', url: 'https://egyptsrvice.com/%d8%b5%d9%8a%d8%a7%d9%86%d8%a9-%d8%a3%d8%ac%d9%87%d8%b2%d8%a9-%d9%85%d9%86%d8%b2%d9%84%d9%8a%d8%a9-%d9%81%d9%8a-%d8%a7%d9%84%d9%82%d8%a7%d9%87%d8%b1%d8%a9/' },
+            { name: 'صيانة أجهزة منزلية في القليوبية', url: 'https://egyptsrvice.com/%d8%b5%d9%8a%d8%a7%d9%86%d8%a9-%d8%a3%d8%ac%d9%87%d8%b2%d8%a9-%d9%85%d9%86%d8%b2%d9%84%d9%8a%d8%a9-%d9%81%d9%8a-%d8%a7%d9%84%d9%82%d9%84%d9%8a%d9%88%d8%a8%d9%8a%d8%a9/' },
+            { name: 'صيانة أجهزة منزلية في المنوفية', url: 'https://egyptsrvice.com/%d8%b5%d9%8a%d8%a7%d9%86%d8%a9-%d8%a3%d8%ac%d9%87%d8%b2%d8%a9-%d9%85%d9%86%d8%b2%d9%84%d9%8a%d8%a9-%d9%81%d9%8a-%d8%a7%d9%84%d9%85%d9%86%d9%88%d9%81%d9%8a%d8%a9/' },
+            { name: 'صيانة أجهزة منزلية في المنيا', url: 'https://egyptsrvice.com/%d8%b5%d9%8a%d8%a7%d9%86%d8%a9-%d8%a3%d8%ac%d9%87%d8%b2%d8%a9-%d9%85%d9%86%d8%b2%d9%84%d9%8a%d8%a9-%d9%81%d9%8a-%d8%a7%d9%84%d9%85%d9%86%d9%8a%d8%a7/' },
+            { name: 'صيانة أجهزة منزلية في بنى سويف', url: 'https://egyptsrvice.com/%d8%b5%d9%8a%d8%a7%d9%86%d8%a9-%d8%a3%d8%ac%d9%87%d8%b2%d8%a9-%d9%85%d9%86%d8%b2%d9%84%d9%8a%d8%a9-%d9%81%d9%8a-%d8%a8%d9%86%d9%89-%d8%b3%d9%88%d9%8a%d9%81/' },
+            { name: 'صيانة أجهزة منزلية في بور سعيد', url: 'https://egyptsrvice.com/%d8%b5%d9%8a%d8%a7%d9%86%d8%a9-%d8%a3%d8%ac%d9%87%d8%b2%d8%a9-%d9%85%d9%86%d8%b2%d9%84%d9%8a%d8%a9-%d9%81%d9%8a-%d8%a8%d9%88%d8%b1%d8%b3%d8%b9%d9%8a%d8%af/' },
+            { name: 'صيانة أجهزة منزلية في جنوب سيناء', url: 'https://egyptsrvice.com/%D8%B5%D9%8A%D8%A7%D9%86%D8%A9-%D8%A3%D8%AC%D9%87%D8%B2%D8%A9-%D9%85%D9%86%D8%B2%D9%84%D9%8A%D8%A9-%D9%81%D9%8A-%D8%AC%D9%86%D9%88%D8%A8-%D8%B3%D9%8A%D9%86%D8%A7%D8%A1' },
+            { name: 'صيانة أجهزة منزلية في دمياط', url: 'https://egyptsrvice.com/%d8%b5%d9%8a%d8%a7%d9%86%d8%a9-%d8%a3%d8%ac%d9%87%d8%b2%d8%a9-%d9%85%d9%86%d8%b2%d9%84%d9%8a%d8%a9-%d9%81%d9%8a-%d8%af%d9%85%d9%8a%d8%a7%d8%b7/' },
+            { name: 'صيانة أجهزة منزلية في سوهاج', url: 'https://egyptsrvice.com/%d8%b5%d9%8a%d8%a7%d9%86%d8%a9-%d8%a3%d8%ac%d9%87%d8%b2%d8%a9-%d9%85%d9%86%d8%b2%d9%84%d9%8a%d8%a9-%d9%81%d9%8a-%d8%b3%d9%88%d9%87%d8%a7%d8%ac/' },
+            { name: 'صيانة أجهزة منزلية في شمال سيناء', url: 'https://egyptsrvice.com/%d8%b5%d9%8a%d8%a7%d9%86%d8%a9-%d8%a3%d8%ac%d9%87%d8%b2%d8%a9-%d9%85%d9%86%d8%b2%d9%84%d9%8a%d8%a9-%d9%81%d9%8a-%d8%b4%d9%85%d8%a7%d9%84-%d8%b3%d9%8a%d9%86%d8%a7%d8%a1/' },
+            { name: 'صيانة أجهزة منزلية في كفر الشيخ', url: 'https://egyptsrvice.com/%d8%b5%d9%8a%d8%a7%d9%86%d8%a9-%d8%a3%d8%ac%d9%87%d8%b2%d8%a9-%d9%85%d9%86%d8%b2%d9%84%d9%8a%d8%a9-%d9%81%d9%8a-%d9%83%d9%81%d8%b1-%d8%a7%d9%84%d8%b4%d9%8a%d8%ae/' },
+            { name: 'صيانة أجهزة منزلية في قنا', url: 'https://egyptsrvice.com/%d8%b5%d9%8a%d8%a7%d9%86%d8%a9-%d8%a3%d8%ac%d9%87%d8%b2%d8%a9-%d9%85%d9%86%d8%b2%d9%84%d9%8a%d8%a9-%d9%81%d9%8a-%d9%82%d9%86%d8%a7/' }
+        ];
+
+        // 5) مقالات العناية الداخلية
+        const ARTICLES = [
+            { title: 'دليل العناية بالغسالات', fault: 'عدم العصر أو اهتزاز الحلة', tip: 'وزّع الملابس بالتساوي ونظّف فلتر الطلمبة شهرياً.', serviceUrl: SERVICES[1].url },
+            { title: 'دليل العناية بالثلاجات', fault: 'ضعف التبريد السفلي أو تراكم الثلج', tip: 'اترك تهوية خلف الثلاجة ولا تضع أطعمة ساخنة مباشرة.', serviceUrl: SERVICES[0].url },
+            { title: 'دليل العناية بالديب فريزر', fault: 'إضاءة الإنذار أو عدم التجميد', tip: 'افحص كاوتش الباب ولا تسد فتحات الهواء.', serviceUrl: SERVICES[2].url },
+            { title: 'دليل العناية بغسالات الأطباق', fault: 'بقاء مياه أو ضعف الشطف', tip: 'نظّف الفلتر السفلي وأذرع الرش بانتظام.', serviceUrl: SERVICES[3].url },
+            { title: 'دليل العناية بالبوتاجازات', fault: 'ضعف الشعلة أو تأخر الإشعال', tip: 'نظّف عيون الغاز وجففها جيداً بعد المسح.', serviceUrl: SERVICES[8].url },
+            { title: 'دليل العناية بمجفف الملابس', fault: 'طول زمن التجفيف أو سخونة الجسم', tip: 'فرّغ فلتر الوبر بعد كل دورة تشغيل.', serviceUrl: SERVICES[6].url },
+            { title: 'دليل العناية بالسخانات الفورية', fault: 'تذبذب الحرارة أو فصل القاطع', tip: 'تأكد من استقرار ضغط المياه وتوصيل الخط المخصص.', serviceUrl: SERVICES[9].url },
+            { title: 'دليل العناية بالتكييفات', fault: 'ضعف التبريد أو تنقيط المياه', tip: 'نظّف الفلاتر كل أسبوعين وافحص خرطوم الصرف.', serviceUrl: SERVICES[7].url }
+        ];
+
+        let activeFaultCat = 'all';
+
+        function switchTab(tabName) {
+            document.querySelectorAll('.tab-view').forEach(el => el.classList.add('hidden'));
+            const target = document.getElementById('view-' + tabName);
+            if (target) target.classList.remove('hidden');
+
+            document.querySelectorAll('.nav-tab').forEach(btn => {
+                btn.classList.toggle('tab-active', btn.dataset.tab === tabName);
+            });
+            window.scrollTo({ top: 180, behavior: 'smooth' });
+        }
+
+        function closeMobileMenu() {
+            document.getElementById('mobileMenu').classList.add('hidden');
+        }
+
+        function openRequestModal() {
+            const modal = document.getElementById('requestModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeRequestModal() {
+            const modal = document.getElementById('requestModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function submitRequestForm(e) {
+            e.preventDefault();
+            const fb = document.getElementById('requestFeedback');
+            fb.textContent = 'تم تسجيل طلبك مبدئياً. يمكنك الاتصال على ' + PRIMARY_PHONE + ' أو إتمامه عبر نموذج إيجيبت سيرفس الرسمي.';
+            fb.classList.remove('hidden');
+        }
+
+        function renderServices() {
+            const homeGrid = document.getElementById('homeServicesGrid');
+            const allGrid = document.getElementById('allServicesGrid');
+
+            const cardHtml = (s) => `
+                <a href="${s.url}" target="_blank" rel="noopener noreferrer" class="card-lift bg-white rounded-2xl p-4 border border-slate-200 flex items-center gap-3.5 group">
+                    <span class="w-12 h-12 rounded-xl bg-blue-50 text-2xl flex items-center justify-center shrink-0 group-hover:bg-blue-600 transition">${s.icon}</span>
+                    <div class="min-w-0">
+                        <h3 class="font-extrabold text-slate-900 group-hover:text-blue-700 text-sm sm:text-base truncate">${s.name}</h3>
+                        <span class="text-xs text-blue-600 font-bold">فتح صفحة الخدمة ←</span>
+                    </div>
+                </a>
+            `;
+
+            homeGrid.innerHTML = SERVICES.slice(0, 8).map(cardHtml).join('');
+            allGrid.innerHTML = SERVICES.map(cardHtml).join('');
+        }
+
+        function renderHomeBottomCards() {
+            const container = document.getElementById('homeBottomCards');
+            const cards = [
+                { title: 'صيانة الغسالات', fault: 'عدم العصر أو اهتزاز قوي أثناء التشغيل.', tip: 'وزّع الملابس ونظّف فلتر الطلمبة شهرياً.', url: SERVICES[1].url },
+                { title: 'التبريد والتجميد — الثلاجات', fault: 'ضعف التبريد السفلي أو تكوّن ثلج كثيف.', tip: 'اترك مسافة تهوية خلف الثلاجة.', url: SERVICES[0].url },
+                { title: 'التجميد العميق — الديب فريزر', fault: 'لمبة إنذار حمراء أو عدم تجميد كافٍ.', tip: 'تأكد من إحكام غلق كاوتش الباب.', url: SERVICES[2].url },
+                { title: 'غسالات الأطباق', fault: 'بقاء مياه راكدة أو ضعف الشطف.', tip: 'نظّف الفلتر السفلي وأذرع الرش.', url: SERVICES[3].url },
+                { title: 'مجفف الملابس', fault: 'طول زمن التجفيف أو سخونة الجسم.', tip: 'فرّغ فلتر الوبر بعد كل دورة.', url: SERVICES[6].url }
+            ];
+
+            container.innerHTML = cards.map(c => `
+                <article class="card-lift bg-white rounded-2xl border border-slate-200 p-5 flex flex-col justify-between space-y-4">
+                    <div class="space-y-2.5">
+                        <h3 class="font-black text-lg text-blue-950">${c.title}</h3>
+                        <p class="text-xs bg-red-50 text-red-900 p-3 rounded-xl border border-red-100"><strong>عطل شائع:</strong> ${c.fault}</p>
+                        <p class="text-xs bg-emerald-50 text-emerald-900 p-3 rounded-xl border border-emerald-100"><strong>نصيحة:</strong> ${c.tip}</p>
+                    </div>
+                    <div class="flex flex-col gap-2">
+                        <a href="tel:${PRIMARY_PHONE}" class="w-full text-center bg-blue-600 hover:bg-blue-700 text-white font-extrabold text-xs py-2.5 rounded-xl transition">اتصل ${PRIMARY_PHONE}</a>
+                        <a href="${c.url}" target="_blank" rel="noopener noreferrer" class="w-full text-center bg-blue-50 hover:bg-blue-100 text-blue-800 font-bold text-xs py-2.5 rounded-xl transition">صفحة الخدمة في إيجيبت سيرفس ←</a>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        function renderBrands() {
+            const q = (document.getElementById('brandSearch').value || '').trim().toLowerCase();
+            const cat = document.getElementById('brandFilter').value;
+            const grid = document.getElementById('brandsGrid');
+
+            const filtered = BRANDS.filter(b => {
+                const matchCat = cat === 'all' || b.cat === cat;
+                const matchText = !q || b.name.toLowerCase().includes(q);
+                return matchCat && matchText;
+            });
+
+            grid.innerHTML = filtered.map((b, i) => `
+                <a href="${b.url}" target="_blank" rel="noopener noreferrer" class="card-lift bg-white rounded-2xl p-4 border border-slate-200 flex items-center justify-between gap-2 group">
+                    <div class="min-w-0">
+                        <span class="text-[11px] font-bold text-blue-600">#${i + 1}</span>
+                        <h3 class="font-extrabold text-slate-900 group-hover:text-blue-700 text-sm truncate">${b.name}</h3>
+                    </div>
+                    <span class="shrink-0 bg-blue-50 group-hover:bg-blue-600 group-hover:text-white text-blue-700 text-xs font-bold px-2.5 py-1.5 rounded-lg transition">دخول</span>
+                </a>
+            `).join('') || '<p class="col-span-full text-center text-slate-500 py-8">لا توجد ماركات مطابقة للبحث.</p>';
+        }
+
+        function renderFaultTabs() {
+            const wrap = document.getElementById('faultCategoryTabs');
+            const buttons = [{ id: 'all', title: 'كل الأقسام (10)' }, ...FAULT_CATEGORIES.map(c => ({ id: c.id, title: c.title }))];
+            wrap.innerHTML = buttons.map(b => `
+                <button type="button" onclick="setFaultCat('${b.id}')" class="px-3.5 py-2 rounded-xl text-xs font-extrabold border transition ${activeFaultCat === b.id ? 'bg-blue-600 text-white border-blue-600' : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-blue-50'}">${b.title}</button>
+            `).join('');
+        }
+
+        function setFaultCat(id) {
+            activeFaultCat = id;
+            renderFaultTabs();
+            renderFaults();
+        }
+
+        function renderFaults() {
+            const q = (document.getElementById('faultSearch').value || '').trim().toLowerCase();
+            const container = document.getElementById('faultsContainer');
+
+            const cats = FAULT_CATEGORIES.filter(c => activeFaultCat === 'all' || c.id === activeFaultCat);
+            const html = cats.map(c => {
+                const items = c.items.filter(it => !q || it.title.toLowerCase().includes(q) || c.title.toLowerCase().includes(q));
+                if (!items.length) return '';
+                return `
+                    <div class="bg-white rounded-3xl border border-slate-200 p-6 space-y-4">
+                        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+                            <h3 class="text-xl font-black text-blue-950">${c.title}</h3>
+                            <a href="${c.hubUrl}" target="_blank" rel="noopener noreferrer" class="text-xs font-extrabold bg-blue-50 hover:bg-blue-100 text-blue-700 px-3 py-1.5 rounded-lg transition">قسم ${c.title} ←</a>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                            ${items.map(it => `
+                                <a href="${it.url}" target="_blank" rel="noopener noreferrer" class="card-lift p-3.5 rounded-xl border border-slate-200 hover:bg-blue-50/50 text-sm font-bold text-slate-800 hover:text-blue-800 flex items-center justify-between gap-2">
+                                    <span>${it.title}</span>
+                                    <span class="text-blue-600 shrink-0">←</span>
+                                </a>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            container.innerHTML = html || '<div class="bg-white rounded-2xl p-8 text-center text-slate-500">لا توجد أعطال مطابقة للبحث.</div>';
+        }
+
+        function renderRegions() {
+            const q = (document.getElementById('regionSearch').value || '').trim().toLowerCase();
+            const grid = document.getElementById('regionsGrid');
+            const filtered = REGIONS.filter(r => !q || r.name.toLowerCase().includes(q));
+
+            grid.innerHTML = filtered.map((r, i) => `
+                <a href="${r.url}" target="_blank" rel="noopener noreferrer" class="card-lift bg-white rounded-2xl p-4 border border-slate-200 flex items-center justify-between gap-2 group">
+                    <div class="min-w-0">
+                        <span class="text-[11px] font-bold text-blue-600">#${i + 1}</span>
+                        <h3 class="font-extrabold text-slate-900 group-hover:text-blue-700 text-sm truncate">${r.name}</h3>
+                    </div>
+                    <span class="shrink-0 text-blue-600 font-bold">←</span>
+                </a>
+            `).join('') || '<p class="col-span-full text-center text-slate-500 py-8">لا توجد مناطق مطابقة للبحث.</p>';
+        }
+
+        function renderArticles() {
+            const grid = document.getElementById('articlesGrid');
+            grid.innerHTML = ARTICLES.map(a => `
+                <article class="card-lift bg-white rounded-3xl border border-slate-200 p-6 flex flex-col justify-between space-y-4">
+                    <div class="space-y-2.5">
+                        <span class="text-xs font-extrabold bg-blue-100 text-blue-800 px-3 py-1 rounded-full">مقال إرشادي</span>
+                        <h3 class="text-xl font-black text-blue-950">${a.title}</h3>
+                        <p class="text-sm text-slate-700 bg-slate-50 p-3.5 rounded-xl border border-slate-200"><strong>أبرز الأعطال:</strong> ${a.fault}</p>
+                        <p class="text-sm text-emerald-950 bg-emerald-50 p-3.5 rounded-xl border border-emerald-200"><strong>نصيحة العناية:</strong> ${a.tip}</p>
+                    </div>
+                    <div class="flex flex-wrap gap-2 pt-1">
+                        <button type="button" onclick="openRequestModal()" class="flex-1 bg-blue-600 hover:bg-blue-700 text-white font-extrabold text-xs py-3 rounded-xl transition">طلب الصيانة</button>
+                        <a href="${a.serviceUrl}" target="_blank" rel="noopener noreferrer" class="flex-1 text-center bg-blue-50 hover:bg-blue-100 text-blue-800 font-bold text-xs py-3 rounded-xl transition">صفحة الخدمة الرسمية ←</a>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+            document.getElementById('mobileMenu').classList.toggle('hidden');
+        });
+
+        // تهيئة الصفحة عند التحميل
+        renderServices();
+        renderHomeBottomCards();
+        renderBrands();
+        renderFaultTabs();
+        renderFaults();
+        renderRegions();
+        renderArticles();
+    </script>
+</body>
+</html>
