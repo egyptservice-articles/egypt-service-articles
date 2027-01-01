@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>صيانة الميكروويف | إيجيبت سيرفس (Egypt Service)</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body { margin: 0; font-family: 'Cairo', sans-serif; background: #f5f8fc; color: #162230; line-height: 1.8; }
+    .wrap { max-width: 1040px; margin: 0 auto; padding: 20px; }
+    header { background: linear-gradient(135deg, #0b4f8a, #1565c0); color: #fff; padding: 16px 0; }
+    header a { color: #fff; text-decoration: none; margin-left: 12px; font-weight: 700; }
+    .box { background: #fff; border: 1px solid #d9e5f2; border-radius: 14px; padding: 24px; margin-bottom: 18px; }
+    h1, h2 { color: #0b4f8a; margin-top: 0; }
+    .btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+    .btn { padding: 10px 16px; border-radius: 10px; text-decoration: none; font-weight: 700; display: inline-block; border: none; cursor: pointer; }
+    .btn-blue { background: #1565c0; color: #fff; }
+    .btn-green { background: #16a34a; color: #fff; }
+    form.req-form { display: grid; gap: 12px; }
+    input, textarea { width: 100%; padding: 10px 12px; border: 1px solid #c7dcf3; border-radius: 9px; font-family: inherit; }
+  </style>
+</head>
+<body>
+  <header><div class="wrap" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;"><strong>إيجيبت سيرفس — صيانة الميكروويف</strong><nav><a href="index.html">الرئيسية</a><a href="faults.html">موسوعة الأعطال</a><a href="tel:01016019116">01016019116</a></nav></div></header>
+  <main class="wrap">
+    <article class="box">
+      <h1>دليل صيانة الميكروويف</h1>
+      <p>فحص دوائر التسخين، لوحة الأزرار، والأبواب الآمنة.</p>
+      <p>ارجع لإيجيبت سيرفس لموسوعة الأعطال: <a href="https://egyptsrvice.com/%d8%a3%d8%b9%d8%b7%d8%a7%d9%84/%d9%85%d9%8a%d9%83%d8%b1%d9%88%d9%88%d9%8a%d9%81/" target="_blank" rel="noopener">أعطال الميكروويف — إيجيبت سيرفس</a>.</p>
+      <div class="btns"><a class="btn btn-blue" href="tel:01016019116">اتصل: 01016019116</a><a class="btn btn-green" href="https://wa.me/201016019116" target="_blank" rel="noopener">واتساب</a></div>
+    </article>
+    <section class="box"><h2>طلب صيانة ميكروويف</h2><form class="req-form" onsubmit="event.preventDefault(); const t=encodeURIComponent('طلب صيانة ميكروويف - '+n.value+' - '+p.value+' - '+d.value); window.open('https://wa.me/201016019116?text='+t,'_blank','noopener');"><input id="n" type="text" required placeholder="الاسم" /><input id="p" type="tel" required placeholder="رقم الهاتف" /><textarea id="d" rows="3" placeholder="وصف العطل"></textarea><button class="btn btn-blue" type="submit">إرسال الطلب عبر واتساب</button></form></section>
+  </main>
+</body>
+</html>
